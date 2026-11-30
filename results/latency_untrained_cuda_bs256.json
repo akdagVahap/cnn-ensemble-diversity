@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "date": "2026-11-29T11:51:38",
+    "device": "NVIDIA GeForce RTX 4060",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "torch": "2.11.0+cu128",
+    "cpu_threads": 10,
+    "batch_size": 256,
+    "warmup": 5,
+    "reps": 20,
+    "weights": "untrained"
+  },
+  "results": {
+    "untrained": {
+      "single_models": {
+        "A1": {
+          "mean_s": 0.043780950000007125,
+          "std_s": 0.0002452358660422945,
+          "per_image_ms": 0.004378095000000712
+        },
+        "A2": {
+          "mean_s": 0.04366422499997498,
+          "std_s": 0.00015579787806425634,
+          "per_image_ms": 0.004366422499997498
+        },
+        "A3": {
+          "mean_s": 0.043613134999998235,
+          "std_s": 0.00011181450463579199,
+          "per_image_ms": 0.004361313499999823
+        }
+      },
+      "single_avg_mean_s": 0.04368610333332678,
+      "single_avg_per_image_ms": 0.0043686103333326785,
+      "ensemble": {
+        "mean_s": 0.12977053000000752,
+        "std_s": 0.0001688045587335319,
+        "per_image_ms": 0.012977053000000752
+      },
+      "latency_multiplier": 2.9705219760584503
+    }
+  }
+}
