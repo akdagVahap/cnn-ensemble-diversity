@@ -1,0 +1,225 @@
+{
+  "meta": {
+    "date": "2026-12-01T21:50:16",
+    "outputs_dir": "training-results",
+    "n_test": 10000,
+    "num_classes": 10,
+    "std_ddof": 1,
+    "combination": "unweighted_softmax_probability_averaging",
+    "validation": {
+      "test_labels": {
+        "shape": [
+          10000
+        ],
+        "dtype": "int64",
+        "num_classes_present": 10
+      },
+      "A1": {
+        "shape": [
+          10000,
+          10
+        ],
+        "dtype": "float32",
+        "max_row_sum_dev": 2.384185791015625e-07
+      },
+      "A2": {
+        "shape": [
+          10000,
+          10
+        ],
+        "dtype": "float32",
+        "max_row_sum_dev": 2.384185791015625e-07
+      },
+      "A3": {
+        "shape": [
+          10000,
+          10
+        ],
+        "dtype": "float32",
+        "max_row_sum_dev": 2.384185791015625e-07
+      },
+      "B1": {
+        "shape": [
+          10000,
+          10
+        ],
+        "dtype": "float32",
+        "max_row_sum_dev": 2.384185791015625e-07
+      },
+      "B2": {
+        "shape": [
+          10000,
+          10
+        ],
+        "dtype": "float32",
+        "max_row_sum_dev": 2.384185791015625e-07
+      },
+      "B3": {
+        "shape": [
+          10000,
+          10
+        ],
+        "dtype": "float32",
+        "max_row_sum_dev": 2.384185791015625e-07
+      }
+    }
+  },
+  "results": {
+    "A": {
+      "members": [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      "member_accuracy_pct": {
+        "A1": 91.97,
+        "A2": 91.85,
+        "A3": 91.46
+      },
+      "member_mean_pct": 91.76,
+      "member_std_pct": 0.2666,
+      "best_member": "A1",
+      "best_member_accuracy_pct": 91.97,
+      "ensemble_accuracy_pct": 93.1,
+      "gain_over_best_pp": 1.13,
+      "gain_over_mean_pp": 1.34,
+      "pairwise_disagreement_pct": {
+        "A1-A2": 6.74,
+        "A1-A3": 6.86,
+        "A2-A3": 7.22
+      },
+      "mean_pairwise_disagreement_pct": 6.94,
+      "agreement_breakdown": {
+        "all_3_agree_pct": 89.91,
+        "exactly_2_agree_pct": 9.45,
+        "all_3_differ_pct": 0.64,
+        "all_3_agree_count": 8991,
+        "exactly_2_agree_count": 945,
+        "all_3_differ_count": 64
+      },
+      "error_overlap": {
+        "all_3_wrong_pct": 4.05,
+        "at_least_one_right_pct": 95.95,
+        "all_3_right_pct": 86.7,
+        "all_3_wrong_count": 405,
+        "at_least_one_right_count": 9595,
+        "all_3_right_count": 8670,
+        "all_3_wrong_rescued_by_prob_avg_count": 0
+      },
+      "correction_effect": {
+        "corrected_pct": 6.4,
+        "broken_pct": 2.85,
+        "net_effect_pct": 3.55,
+        "corrected_count": 640,
+        "broken_count": 285,
+        "net_effect_count": 355
+      }
+    },
+    "B": {
+      "members": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "member_accuracy_pct": {
+        "B1": 90.59,
+        "B2": 90.76,
+        "B3": 91.52
+      },
+      "member_mean_pct": 90.9567,
+      "member_std_pct": 0.4952,
+      "best_member": "B3",
+      "best_member_accuracy_pct": 91.52,
+      "ensemble_accuracy_pct": 92.11,
+      "gain_over_best_pp": 0.59,
+      "gain_over_mean_pp": 1.1533,
+      "pairwise_disagreement_pct": {
+        "B1-B2": 7.83,
+        "B1-B3": 7.47,
+        "B2-B3": 6.78
+      },
+      "mean_pairwise_disagreement_pct": 7.36,
+      "agreement_breakdown": {
+        "all_3_agree_pct": 89.27,
+        "exactly_2_agree_pct": 10.11,
+        "all_3_differ_pct": 0.62,
+        "all_3_agree_count": 8927,
+        "exactly_2_agree_count": 1011,
+        "all_3_differ_count": 62
+      },
+      "error_overlap": {
+        "all_3_wrong_pct": 4.54,
+        "at_least_one_right_pct": 95.46,
+        "all_3_right_pct": 85.65,
+        "all_3_wrong_count": 454,
+        "at_least_one_right_count": 9546,
+        "all_3_right_count": 8565,
+        "all_3_wrong_rescued_by_prob_avg_count": 2
+      },
+      "correction_effect": {
+        "corrected_pct": 6.46,
+        "broken_pct": 3.37,
+        "net_effect_pct": 3.09,
+        "corrected_count": 646,
+        "broken_count": 337,
+        "net_effect_count": 309
+      }
+    }
+  },
+  "confusion_matrix_comparison": {
+    "member": "A1",
+    "ensemble": "A",
+    "per_class_accuracy_pct": {
+      "T-shirt/top": {
+        "member_acc_pct": 86.7,
+        "ensemble_acc_pct": 89.9,
+        "delta_pp": 3.2
+      },
+      "Trouser": {
+        "member_acc_pct": 98.4,
+        "ensemble_acc_pct": 98.7,
+        "delta_pp": 0.3
+      },
+      "Pullover": {
+        "member_acc_pct": 85.4,
+        "ensemble_acc_pct": 89.7,
+        "delta_pp": 4.3
+      },
+      "Dress": {
+        "member_acc_pct": 90.1,
+        "ensemble_acc_pct": 94.2,
+        "delta_pp": 4.1
+      },
+      "Coat": {
+        "member_acc_pct": 91.6,
+        "ensemble_acc_pct": 90.7,
+        "delta_pp": -0.9
+      },
+      "Sandal": {
+        "member_acc_pct": 98.4,
+        "ensemble_acc_pct": 99.0,
+        "delta_pp": 0.6
+      },
+      "Shirt": {
+        "member_acc_pct": 76.2,
+        "ensemble_acc_pct": 75.6,
+        "delta_pp": -0.6
+      },
+      "Sneaker": {
+        "member_acc_pct": 98.2,
+        "ensemble_acc_pct": 97.5,
+        "delta_pp": -0.7
+      },
+      "Bag": {
+        "member_acc_pct": 98.4,
+        "ensemble_acc_pct": 98.5,
+        "delta_pp": 0.1
+      },
+      "Ankle boot": {
+        "member_acc_pct": 96.3,
+        "ensemble_acc_pct": 97.2,
+        "delta_pp": 0.9
+      }
+    }
+  }
+}

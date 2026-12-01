@@ -63,19 +63,23 @@ To decouple training from downstream analysis (SPEC Section 8.1), each model's t
 
 ## 3. Results: Accuracy (RQ1)  *(owner: Member 2)*
 
+> *Computed from saved test-set softmax outputs (`results/rq1_rq2_metrics.json`, generated with `analysis/analyze_ensembles.py`). Member standard deviations use the sample standard deviation ($n - 1$).*
+
 **Table 1. Test accuracy (%)**
 
 | Model | Ensemble A (seeds) | Ensemble B (bootstrap) |
 |---|---|---|
-| Model 1 (A1 / B1) | [x.x] | [x.x] |
-| Model 2 (A2 / B2) | [x.x] | [x.x] |
-| Model 3 (A3 / B3) | [x.x] | [x.x] |
-| Model mean ± std | [x.x ± x.x] | [x.x ± x.x] |
-| **Ensemble** | **[x.x]** | **[x.x]** |
-| Gain over best member (pp) | [x.x] | [x.x] |
-| Gain over mean member (pp) | [x.x] | [x.x] |
+| Model 1 (A1 / B1) | 91.97 | 90.59 |
+| Model 2 (A2 / B2) | 91.85 | 90.76 |
+| Model 3 (A3 / B3) | 91.46 | 91.52 |
+| Model mean ± std | 91.76 ± 0.27 | 90.96 ± 0.50 |
+| **Ensemble** | **93.10** | **92.11** |
+| Gain over best member (pp) | +1.13 | +0.59 |
+| Gain over mean member (pp) | +1.34 | +1.15 |
 
-[TODO: interpretation]
+Both probability-averaged ensembles outperform every one of their individual members as well as their respective member averages, answering **RQ1** affirmatively. For **Ensemble A (seed diversity)**, individual CNNs trained on the full 60,000-image training set achieve tight test accuracies between 91.46% and 91.97% (mean 91.76 ± 0.27%). Averaging their softmax probabilities raises test accuracy to **93.10%**, yielding a gain of **+1.13 percentage points (pp)** over the strongest single model (A1, 91.97%) and **+1.34 pp** over the member average.
+
+For **Ensemble B (bootstrap diversity)**, combining the three models likewise produces a clear improvement, lifting accuracy to **92.11%**—a gain of **+0.59 pp** over its best member (B3, 91.52%) and **+1.15 pp** over its member average (90.96 ± 0.50%). However, two differences stand out between the two strategies. First, training each bootstrap model on a resampled dataset (~63.2% unique training images, with duplicates) reduces individual accuracy by 0.80 pp on average relative to full-data training (90.96% vs. 91.76%) and nearly doubles accuracy spread across members (std 0.50 vs. 0.27). Second, although ensembling recovers more than a full percentage point over the bootstrap member mean, Ensemble B still trails Ensemble A by 0.99 pp overall (92.11% vs. 93.10%) and surpasses Ensemble A's best individual model (A1, 91.97%) by only 0.14 pp.
 
 ---
 
@@ -85,15 +89,30 @@ To decouple training from downstream analysis (SPEC Section 8.1), each model's t
 
 | Metric | Ensemble A | Ensemble B |
 |---|---|---|
-| Mean pairwise disagreement | [x.x] | [x.x] |
-| All 3 agree / exactly 2 agree / all differ | [x / x / x] | [x / x / x] |
-| All 3 wrong | [x.x] | [x.x] |
-| At least one right | [x.x] | [x.x] |
-| Corrected by ensemble | [x.x] | [x.x] |
-| Broken by ensemble | [x.x] | [x.x] |
-| Net effect (corrected − broken) | [x.x] | [x.x] |
+| Pairwise disagreement (M1–M2 / M1–M3 / M2–M3) | 6.74 / 6.86 / 7.22 | 7.83 / 7.47 / 6.78 |
+| Mean pairwise disagreement | 6.94 | 7.36 |
+| All 3 agree / exactly 2 agree / all differ | 89.91 / 9.45 / 0.64 | 89.27 / 10.11 / 0.62 |
+| All 3 wrong | 4.05 | 4.54 |
+| At least one right | 95.95 | 95.46 |
+| Corrected by ensemble | 6.40 (640) | 6.46 (646) |
+| Broken by ensemble | 2.85 (285) | 3.37 (337) |
+| Net effect (corrected − broken) | +3.55 (+355) | +3.09 (+309) |
 
-[TODO: figures (disagreement vs. gain, corrected vs. broken), interpretation]
+![Mean pairwise disagreement vs. ensemble accuracy gain](../results/rq2_disagreement_vs_gain.png)
+
+![Corrected vs. broken test examples](../results/rq2_corrected_vs_broken.png)
+
+**Disagreement and diversity.** Both ensembles exhibit meaningful prediction diversity despite sharing the exact same CNN architecture and training recipe, with **Ensemble B (bootstrap)** being slightly more diverse than **Ensemble A (seeds)**. Mean pairwise disagreement is **7.36%** in Ensemble B (7.83% for B1–B2, 7.47% for B1–B3, and 6.78% for B2–B3) compared with **6.94%** in Ensemble A (6.74% for A1–A2, 6.86% for A1–A3, and 7.22% for A2–A3). The agreement breakdown reflects the same pattern: all three models agree on 89.27% of test images in Ensemble B versus 89.91% in Ensemble A, while 2-versus-1 splits occur on 10.11% versus 9.45% of images. Complete three-way disagreement is rare in both ensembles (0.62% and 0.64%).
+
+**Error overlap.** Shared errors set a practical ceiling on ensemble performance. In Ensemble A, **4.05%** of test images (405 examples) are misclassified by all three members, whereas at least one member is correct on **95.95%** (9,595 examples). In Ensemble B, shared errors increase to **4.54%** (454 examples), lowering the share with at least one correct member to **95.46%** (9,546 examples). Nearly all all-wrong cases remain unrecovered after averaging (0 of 405 rescued in Ensemble A; 2 of 454 rescued in Ensemble B when the true class was a strong runner-up across members).
+
+**Do corrected and broken cases explain the accuracy gains?** Yes—and they explain why Ensemble B's higher disagreement does not translate into a larger accuracy gain than Ensemble A (see the two figures above). Both ensembles correct nearly the same share of test images: **6.40% (640)** for Ensemble A and **6.46% (646)** for Ensemble B. The decisive difference lies in **broken cases**—examples where at least one member was right but the averaged prediction is wrong—which rise from **2.85% (285)** in Ensemble A to **3.37% (337)** in Ensemble B (+52 images). Consequently, Ensemble A delivers a stronger net correction effect of **+3.55 pp (+355 images, 2.25:1 corrected-to-broken ratio)** compared with **+3.09 pp (+309 images, 1.92:1 ratio)** for Ensemble B. This mirrors the accuracy gains in Table 1: because bootstrap members are individually less accurate (90.96% vs. 91.76%), extra disagreement in Ensemble B more frequently results in two erring members overriding a single correct member rather than correcting an isolated mistake. Thus, diversity explains the ensemble improvement, but higher disagreement only increases the net gain when individual member accuracy is preserved.
+
+**Per-class impact (optional confusion matrices).** To see which Fashion-MNIST classes benefit most from probability averaging, the figure below compares the confusion matrix of the strongest single model (A1, 91.97%) with Ensemble A (93.10%).
+
+![Confusion matrices for A1 vs. Ensemble A](../results/rq2_confusion_matrices.png)
+
+The largest improvements occur on visually confusable upper-body and full-body garments: **Pullover** (+4.30 pp, from 85.4% to 89.7%), **Dress** (+4.10 pp, from 90.1% to 94.2%), and **T-shirt/top** (+3.20 pp, from 86.7% to 89.9%). In each case, probability averaging sharply reduces A1's off-diagonal errors into `Shirt` and `Coat` (for instance, `T-shirt/top` misclassified as `Shirt` drops from 92 to 62, and `Pullover` misclassified as `Coat` drops from 65 to 37). By contrast, **Shirt** remains the most difficult class (75.6% for Ensemble A vs. 76.2% for A1), with persistent confusion against `T-shirt/top`, `Coat`, and `Pullover`, while already high-accuracy classes (`Trouser`, `Sandal`, `Bag`, `Sneaker`, `Ankle boot`) change by less than 1 pp.
 
 ---
 

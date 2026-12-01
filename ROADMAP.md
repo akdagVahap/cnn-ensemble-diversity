@@ -12,7 +12,7 @@
 | M0 Kickoff and spec freeze | All | Week 1 | ⬜ Not started |
 | M1 Pipeline and model ready | Member 1 | Week 1 | ✅ Done |
 | M2 All 6 models trained, outputs saved | Member 1 | Week 2 | ✅ Done |
-| M3 Accuracy and diversity results (RQ1, RQ2) | Member 2 | Week 3 | ⬜ Not started |
+| M3 Accuracy and diversity results (RQ1, RQ2) | Member 2 | Week 3 | ✅ Done |
 | M4 Latency and cost-benefit results (RQ3) | Member 3 | Week 3 | 🟨 In progress (final timing done; verdict waits for Member 2) |
 | M5 Report and presentation done | All (lead: Member 3) | Week 4 | ⬜ Not started |
 
@@ -75,19 +75,19 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done
 ## Member 2: Accuracy and diversity (RQ1, RQ2)
 
 **Prep (Weeks 1–2, using placeholder outputs)**
-- [ ] T2.1 Build the probability averaging and ensemble prediction step (SPEC 5)
-- [ ] T2.2 Build the accuracy metrics from SPEC 6.1
-- [ ] T2.3 Build the disagreement metrics from SPEC 6.2: pairwise rates, agreement breakdown
-- [ ] T2.4 Build the error metrics from SPEC 6.2: error overlap, corrected/broken cases, net effect
+- [x] T2.1 Build the probability averaging and ensemble prediction step (SPEC 5)
+- [x] T2.2 Build the accuracy metrics from SPEC 6.1
+- [x] T2.3 Build the disagreement metrics from SPEC 6.2: pairwise rates, agreement breakdown
+- [x] T2.4 Build the error metrics from SPEC 6.2: error overlap, corrected/broken cases, net effect
 
 **M3 Results (Week 3, using the final outputs)**
-- [ ] T2.5 RQ1 table: all 6 model accuracies, member mean ± std, both ensemble accuracies, both gains
-- [ ] T2.6 RQ2 table: disagreement and error-overlap metrics for both ensembles
-- [ ] T2.7 Figures: disagreement vs. gain comparison for A vs. B; corrected vs. broken counts
-- [ ] T2.8 *(Optional)* Confusion matrix for one member and for the ensemble
+- [x] T2.5 RQ1 table: all 6 model accuracies, member mean ± std, both ensemble accuracies, both gains
+- [x] T2.6 RQ2 table: disagreement and error-overlap metrics for both ensembles
+- [x] T2.7 Figures: disagreement vs. gain comparison for A vs. B; corrected vs. broken counts
+- [x] T2.8 *(Optional)* Confusion matrix for one member and for the ensemble
 
 **Report (Week 4)**
-- [ ] T2.9 Write Results RQ1 and Results RQ2, interpreting the numbers, not just listing them
+- [x] T2.9 Write Results RQ1 and Results RQ2, interpreting the numbers, not just listing them
 
 ---
 
