@@ -1,4 +1,4 @@
-"""Local 1-epoch smoke test and SPEC 8.1 contract verifier (ROADMAP T1.5).
+"""Local 1-epoch smoke test and SPEC 8.1 contract verifier.
 
 Trains A1 (full dataset) and B1 (bootstrap sample) for 1 epoch on CPU/GPU,
 then verifies:

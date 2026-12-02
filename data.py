@@ -1,4 +1,4 @@
-"""Fashion-MNIST data loading and seeded bootstrap sampling (ROADMAP T1.1, T1.2)."""
+"""Fashion-MNIST data loading and seeded bootstrap sampling."""
 
 from pathlib import Path
 from typing import Optional, Tuple

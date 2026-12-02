@@ -1,7 +1,6 @@
 """Inference latency benchmark: single model vs. sequential 3-model ensemble.
 
-SPEC 6.3 / ROADMAP T3.2, T3.3, T3.5. Owner: Member 3.
-Protocol: docs/timing_protocol.md
+SPEC 6.3.
 
 Usage:
   python benchmark/benchmark_latency.py                       # untrained weights (timing is weight-independent)
@@ -20,7 +19,7 @@ import sys
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from model import CNN  # shared architecture (Member 1, SPEC 8.1)
+from model import CNN  # shared architecture (SPEC 8.1)
 
 N_TEST = 10_000
 ENSEMBLES = {"A": ["A1", "A2", "A3"], "B": ["B1", "B2", "B3"]}

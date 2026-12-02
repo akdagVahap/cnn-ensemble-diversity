@@ -1,4 +1,4 @@
-"""Training and evaluation pipeline for Ensemble A and Ensemble B (ROADMAP T1.4, T1.6-T1.10).
+"""Training and evaluation pipeline for Ensemble A and Ensemble B.
 
 Implements the fixed recipe from SPEC.md Section 9 (D1-D5) and saves artifacts
 according to the interface contract in SPEC.md Section 8.1.

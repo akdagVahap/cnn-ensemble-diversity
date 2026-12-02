@@ -1,6 +1,6 @@
 """RQ1 (Accuracy) and RQ2 (Disagreement & Error Diversity) analysis for Fashion-MNIST ensembles.
 
-SPEC Sections 5, 6.1, 6.2, 8.1 | ROADMAP T2.1-T2.8 | Owner: Member 2.
+SPEC Sections 5, 6.1, 6.2, 8.1.
 Uses only NumPy and Matplotlib (no PyTorch, no retraining).
 
 Usage:
@@ -22,7 +22,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-# Import shared project configuration (SPEC 8, ROADMAP M5)
+# Import shared project configuration (SPEC 8)
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 from config import ENSEMBLE_A, ENSEMBLE_B, N_TEST, NUM_CLASSES
@@ -145,14 +145,14 @@ def analyze_ensemble(
     n = len(labels)
     member_probs = [probs[mid] for mid in member_ids]
 
-    # T2.1: Unweighted softmax probability averaging followed by argmax (SPEC 5)
+    # Unweighted softmax probability averaging followed by argmax (SPEC 5)
     ensemble_probs = np.mean([p.astype(np.float64) for p in member_probs], axis=0)
     ensemble_preds = np.argmax(ensemble_probs, axis=1)
 
     member_preds = {mid: np.argmax(probs[mid], axis=1) for mid in member_ids}
     member_correct = {mid: (member_preds[mid] == labels) for mid in member_ids}
 
-    # T2.2: Accuracy metrics (SPEC 6.1)
+    # Accuracy metrics (SPEC 6.1)
     member_acc_pct = {
         mid: float(np.mean(member_correct[mid]) * 100.0) for mid in member_ids
     }
@@ -167,7 +167,7 @@ def analyze_ensemble(
     gain_over_best_pp = float(ensemble_acc_pct - best_member_acc_pct)
     gain_over_mean_pp = float(ensemble_acc_pct - member_mean_pct)
 
-    # T2.3: Disagreement metrics (SPEC 6.2)
+    # Disagreement metrics (SPEC 6.2)
     pairwise_disagreement_pct: dict[str, float] = {}
     for m1, m2 in combinations(member_ids, 2):
         rate = float(np.mean(member_preds[m1] != member_preds[m2]) * 100.0)
@@ -184,7 +184,7 @@ def analyze_ensemble(
     all_3_differ_count = int(np.sum(all_3_differ_mask))
     assert all_3_agree_count + exactly_2_agree_count + all_3_differ_count == n
 
-    # T2.4: Error overlap, corrected/broken cases, and net effect (SPEC 6.2)
+    # Error overlap, corrected/broken cases, and net effect (SPEC 6.2)
     num_members_correct = sum(member_correct[m].astype(np.int32) for m in member_ids)
     all_3_wrong_mask = num_members_correct == 0
     at_least_one_right_mask = num_members_correct >= 1
@@ -293,7 +293,7 @@ def build_tables_markdown(results: dict[str, dict]) -> str:
 
 
 def plot_disagreement_vs_gain(results: dict[str, dict], out_path: Path) -> None:
-    """T2.7 Figure 1: Mean pairwise disagreement vs. accuracy gains for Ensemble A and B."""
+    """Figure 1: Mean pairwise disagreement vs. accuracy gains for Ensemble A and B."""
     a, b = results["A"], results["B"]
     groups = ["Ensemble A\n(Seeds)", "Ensemble B\n(Bootstrap)"]
     x = np.arange(len(groups))
@@ -391,7 +391,7 @@ def plot_disagreement_vs_gain(results: dict[str, dict], out_path: Path) -> None:
 
 
 def plot_corrected_vs_broken(results: dict[str, dict], out_path: Path) -> None:
-    """T2.7 Figure 2: Corrected vs. broken test example counts and net effect for A and B."""
+    """Figure 2: Corrected vs. broken test example counts and net effect for A and B."""
     a_ce = results["A"]["correction_effect"]
     b_ce = results["B"]["correction_effect"]
 
@@ -470,7 +470,7 @@ def plot_confusion_matrices(
     ens_acc: float,
     out_path: Path,
 ) -> dict:
-    """T2.8 (Optional): Side-by-side confusion matrices for one member and its ensemble."""
+    """(Optional) Side-by-side confusion matrices for one member and its ensemble."""
     cm_member = compute_confusion_matrix(y_true, member_pred)
     cm_ens = compute_confusion_matrix(y_true, ens_pred)
 
@@ -550,7 +550,7 @@ def main() -> None:
     parser.add_argument(
         "--skip-confusion-matrix",
         action="store_true",
-        help="Skip optional T2.8 confusion matrix figure.",
+        help="Skip the optional confusion matrix figure.",
     )
     args = parser.parse_args()
 
@@ -568,7 +568,7 @@ def main() -> None:
         results[group] = metrics
         ens_preds[group] = preds
 
-    # Optional T2.8: Confusion matrix for best individual model (A1) vs Ensemble A
+    # Optional: confusion matrix for best individual model (A1) vs Ensemble A
     per_class_summary = None
     if not args.skip_confusion_matrix:
         best_a = results["A"]["best_member"]
@@ -611,7 +611,7 @@ def main() -> None:
     tables_path = results_dir / "rq1_rq2_tables.md"
     tables_path.write_text(tables_md, encoding="utf-8")
 
-    # T2.7 Figures
+    # Figures
     plot_disagreement_vs_gain(results, results_dir / "rq2_disagreement_vs_gain.png")
     plot_corrected_vs_broken(results, results_dir / "rq2_corrected_vs_broken.png")
 

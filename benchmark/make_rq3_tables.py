@@ -1,8 +1,8 @@
-"""Builds report Tables 3 and 4 (RQ3) from a latency JSON. ROADMAP T3.6, T3.7. Owner: Member 3.
+"""Builds report Tables 3 and 4 (RQ3) from a latency JSON.
 
 Usage:
   python benchmark/make_rq3_tables.py results/latency_trained_cuda_bs256.json --gain A=1.2 --gain B=0.8
-  (--gain = Member 2's accuracy gain over the best member, in percentage points; optional)
+  (--gain = the ensemble's accuracy gain over its best member, from the RQ1 analysis, in percentage points; optional)
 """
 import argparse
 import json
@@ -43,7 +43,7 @@ def main():
         "**Table 4. Cost-to-benefit**",
         "",
         header,
-        row("Accuracy gain over best member (pp)", lambda r, g: f"{gains[g]:.2f}" if g in gains else "[from Member 2]"),
+        row("Accuracy gain over best member (pp)", lambda r, g: f"{gains[g]:.2f}" if g in gains else "[from RQ1 analysis]"),
         row("Latency multiplier", lambda r, g: f"{r['latency_multiplier']:.2f}×"),
         row("Extra latency per image (ms)",
             lambda r, g: f"{r['ensemble']['per_image_ms'] - r['single_avg_per_image_ms']:.4f}"),

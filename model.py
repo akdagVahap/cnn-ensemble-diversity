@@ -1,7 +1,7 @@
-"""Shared CNN architecture for Fashion-MNIST (SPEC D4, SPEC 8.1, ROADMAP T1.3).
+"""Shared CNN architecture for Fashion-MNIST (SPEC D4, SPEC 8.1).
 
-Single source of truth imported by both training (Member 1) and
-latency benchmarking (Member 3).
+Single source of truth imported by both training and
+latency benchmarking.
 """
 
 import torch
