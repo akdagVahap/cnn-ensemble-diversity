@@ -9,7 +9,7 @@
 
 | Milestone | Owner | Target week | Status |
 |---|---|---|---|
-| M0 Kickoff and spec freeze | All | Week 1 | ⬜ Not started |
+| M0 Kickoff and spec freeze | All | Week 1 | ✅ Done |
 | M1 Pipeline and model ready | Member 1 | Week 1 | ✅ Done |
 | M2 All 6 models trained, outputs saved | Member 1 | Week 2 | ✅ Done |
 | M3 Accuracy and diversity results (RQ1, RQ2) | Member 2 | Week 3 | ✅ Done |
@@ -34,11 +34,11 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done
 
 ## M0 Kickoff (all together, Week 1)
 
-- [ ] Everyone reads SPEC.md
-- [ ] Lock decisions D1–D8 (SPEC Section 9), filling in the "Final" column
-- [ ] Agree on the interface contract (SPEC 8.1)
-- [ ] Set up the shared repo and storage (D8)
-- [ ] All three sign the v1.0 freeze in the SPEC Change Log
+- [x] Everyone reads SPEC.md
+- [x] Lock decisions D1–D8 (SPEC Section 9), filling in the "Final" column
+- [x] Agree on the interface contract (SPEC 8.1)
+- [x] Set up the shared repo and storage (D8)
+- [x] All three sign the v1.0 freeze in the SPEC Change Log
 
 ---
 

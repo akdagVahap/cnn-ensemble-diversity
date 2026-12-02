@@ -5,7 +5,7 @@
 
 **Course:** Introduction to Deep Learning
 **Team:** Member 1: Abdulvahap Akdağ · Member 2: Akif Şenyiğit · Member 3: Kerem Can Baş
-**Spec version:** 1.0 (draft, to be frozen at kickoff)
+**Spec version:** 1.0 (frozen 2026-11-30)
 
 ---
 
@@ -129,9 +129,9 @@ Do **not** do these. They are reasonable ideas, but they are not part of this pr
 | D3 | Do B1–B3 share one init seed, so only the data varies? | Yes, shared seed 0. Bootstrap sample seeds 100, 101, 102 | ☑ Yes: init seed 0; bootstrap seeds 100, 101, 102 |
 | D4 | CNN layers (exact) | 2 conv blocks (conv → ReLU → max-pool) + 1 hidden FC + output | ☑ Conv(1→32, 3×3, pad 1) → ReLU → MaxPool(2) → Conv(32→64, 3×3, pad 1) → ReLU → MaxPool(2) → Flatten → Linear(3136→128) → ReLU → Linear(128→10) |
 | D5 | Training recipe | Adam, lr 1e-3, batch size 128, fixed number of epochs (e.g. 10) | ☑ Adam, lr 1e-3, batch size 128, 10 epochs; normalization mean 0.2860, std 0.3530; no tuning |
-| D6 | Hardware used for timing | Training on Google Colab; **all timing on Member 3's laptop (NVIDIA RTX 4060)**, in one session | ☑ (proposed by Member 3) |
+| D6 | Hardware used for timing | Training on Google Colab; **all timing on Member 3's laptop (NVIDIA RTX 4060)**, in one session | ☑ (agreed by all) |
 | D7 | Timing batch size | 256 (also report batch size 1 per image if time allows) | ☑ 256 |
-| D8 | Shared repo / storage for code and outputs | GitHub repo + **shared Google Drive folder** for checkpoints and softmax outputs (Colab saves there directly) | ☑ (proposed by Member 3) |
+| D8 | Shared repo / storage for code and outputs | GitHub repo + **shared Google Drive folder** for checkpoints and softmax outputs (Colab saves there directly) | ☑ (agreed by all) |
 
 ## 10. Change Log
 
