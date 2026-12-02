@@ -3,6 +3,12 @@
 **Team:** Abdulvahap Akdağ · Akif Şenyiğit · Kerem Can Baş
 **Course:** Introduction to Deep Learning
 
+## Abstract
+
+Ensembles of neural networks often outperform their individual members, but only when the members make different mistakes, and every additional member adds inference cost. We study this trade-off on Fashion-MNIST with a small convolutional neural network trained six times under an identical recipe. Ensemble A varies only the random seed on the full training set; Ensemble B varies only the training data through bootstrap sampling. Both ensembles combine their three members by averaging softmax probabilities. Both beat every one of their members: Ensemble A reaches 93.10% test accuracy (+1.13 percentage points over its best member) and Ensemble B 92.11% (+0.59). The bootstrap members disagree more often (7.36% vs. 6.94% mean pairwise disagreement), yet their ensemble gains less, because the weaker members cause more correct predictions to be overturned (337 vs. 285 test images). Sequential ensemble inference is about three times as slow as a single model (2.98× and 2.96×). We conclude that diversity improves accuracy only when each member stays accurate, and that the seed ensemble justifies its cost when accuracy matters more than latency.
+
+**Keywords:** ensemble learning · model diversity · bootstrap aggregating · convolutional neural networks · Fashion-MNIST · inference latency
+
 ---
 
 ## 1. Introduction
@@ -103,9 +109,9 @@ For **Ensemble B (bootstrap diversity)**, combining the three models likewise pr
 
 **Error overlap.** Shared errors set a practical ceiling on ensemble performance. In Ensemble A, **4.05%** of test images (405 examples) are misclassified by all three members, whereas at least one member is correct on **95.95%** (9,595 examples). In Ensemble B, shared errors increase to **4.54%** (454 examples), lowering the share with at least one correct member to **95.46%** (9,546 examples). Nearly all all-wrong cases remain unrecovered after averaging (0 of 405 rescued in Ensemble A; 2 of 454 rescued in Ensemble B when the true class was a strong runner-up across members).
 
-**Do corrected and broken cases explain the accuracy gains?** Yes—and they explain why Ensemble B's higher disagreement does not translate into a larger accuracy gain than Ensemble A (see the two figures above). Both ensembles correct nearly the same share of test images: **6.40% (640)** for Ensemble A and **6.46% (646)** for Ensemble B. The decisive difference lies in **broken cases**—examples where at least one member was right but the averaged prediction is wrong—which rise from **2.85% (285)** in Ensemble A to **3.37% (337)** in Ensemble B (+52 images). Consequently, Ensemble A delivers a stronger net correction effect of **+3.55 pp (+355 images, 2.25:1 corrected-to-broken ratio)** compared with **+3.09 pp (+309 images, 1.92:1 ratio)** for Ensemble B. This mirrors the accuracy gains in Table 1: because bootstrap members are individually less accurate (90.96% vs. 91.76%), extra disagreement in Ensemble B more frequently results in two erring members overriding a single correct member rather than correcting an isolated mistake. Thus, diversity explains the ensemble improvement, but higher disagreement only increases the net gain when individual member accuracy is preserved.
+**Do corrected and broken cases explain the accuracy gains?** Yes—and they explain why Ensemble B's higher disagreement does not translate into a larger accuracy gain than Ensemble A (see Figures 1 and 2). Both ensembles correct nearly the same share of test images: **6.40% (640)** for Ensemble A and **6.46% (646)** for Ensemble B. The decisive difference lies in **broken cases**—examples where at least one member was right but the averaged prediction is wrong—which rise from **2.85% (285)** in Ensemble A to **3.37% (337)** in Ensemble B (+52 images). Consequently, Ensemble A delivers a stronger net correction effect of **+3.55 pp (+355 images, 2.25:1 corrected-to-broken ratio)** compared with **+3.09 pp (+309 images, 1.92:1 ratio)** for Ensemble B. This mirrors the accuracy gains in Table 1: because bootstrap members are individually less accurate (90.96% vs. 91.76%), extra disagreement in Ensemble B more frequently results in two erring members overriding a single correct member rather than correcting an isolated mistake. Thus, diversity explains the ensemble improvement, but higher disagreement only increases the net gain when individual member accuracy is preserved.
 
-**Per-class impact.** To see which Fashion-MNIST classes benefit most from probability averaging, the figure below compares the confusion matrix of the strongest single model (A1, 91.97%) with Ensemble A (93.10%).
+**Per-class impact.** To see which Fashion-MNIST classes benefit most from probability averaging, Figure 3 compares the confusion matrix of the strongest single model (A1, 91.97%) with Ensemble A (93.10%).
 
 ![Confusion matrices for A1 vs. Ensemble A](../results/rq2_confusion_matrices.png)
 
@@ -115,7 +121,7 @@ The largest improvements occur on visually confusable upper-body and full-body g
 
 ## 5. Results: Inference Cost (RQ3)
 
-All latencies are measured on one local machine with an NVIDIA GeForce RTX 4060 GPU (PyTorch 2.11, CUDA 12.8), in a single session. Each measurement covers the full 10,000-image test set at batch size 256, preloaded on the GPU, with 5 untimed warm-up runs followed by 20 timed repetitions; the GPU is synchronized before and after each timed run. The single-model and ensemble pipelines share the same code, so they differ only in the number of models (protocol: `docs/timing_protocol.md`).
+All latencies are measured on one local machine with an NVIDIA GeForce RTX 4060 GPU (PyTorch 2.11, CUDA 12.8), in a single session. Each measurement covers the full 10,000-image test set at batch size 256, preloaded on the GPU, with 5 untimed warm-up runs followed by 20 timed repetitions; the GPU is synchronized before and after each timed run. The single-model and ensemble pipelines share the same code, so they differ only in the number of models.
 
 > *Final run on the trained checkpoints, 2026-11-30 (`results/latency_trained_cuda_bs256.json`). Generated with `benchmark/make_rq3_tables.py`.*
 
