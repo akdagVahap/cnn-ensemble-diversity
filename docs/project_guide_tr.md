@@ -373,21 +373,19 @@ Bir test görüntüsü için her üye ve ensemble için ✓/✗ yazın:
 
 ## Bölüm E: Sunum planı
 
-Her üye kendi çalışmasına en yakın slaytları sunar. Slayt numaraları sunumla (`slides/ensemble-diversity.html`) aynıdır.
+Ders, her biri farklı bir üye tarafından sunulan üç bölüm (Introduction, Methodology, Results) istiyor ve sunum **10 dakikaya** sığmalı (süre notun %20'si). Slayt numaraları sunumla (`slides/ensemble-diversity.html`) aynıdır. Konuşma metninin tamamı `docs/presenter_notes_tr.md` dosyasında.
 
-| Slaytlar | Konu | Sunan |
-|---|---|---|
-| 1–2 | Başlık, fikir | **Kerem Can Baş** (sunumu açar) |
-| 3–7 | Kurulum: veri, model, çeşitlilik, ortalama, araştırma soruları | **Abdulvahap Akdağ** |
-| 8–14 | Sonuçlar: doğruluk ve çeşitlilik | **Akif Şenyiğit** |
-| 15–19 | Sonuçlar: maliyet, karar, sınırlamalar, sonuç | **Kerem Can Baş** |
-| 20 | Sorular | **Herkes.** Herkes kendi kısmıyla ilgili soruları cevaplar; olası sorular Bölüm A6'da |
-
-**Süre:** slayt başına yaklaşık 45 saniyeyle sunum kabaca 15 dakika sürer. Dersin bir süre sınırı varsa buna göre ayarlayın.
+| Slaytlar | Bölüm | İçerik | Sunan | Süre |
+|---|---|---|---|---|
+| 1–6 | 01 Introduction | Başlık, soru, veri, model ve kütüphaneler, kim ne yaptı | **Kerem Can Baş** | yaklaşık 2,5 dk |
+| 7–10 | 02 Methodology | İş akışı şeması, iki çeşitlilik stratejisi ve eğitim ayarları, ortalama | **Abdulvahap Akdağ** | yaklaşık 3 dk |
+| 11–17 | 03 Results | Metrikler, doğruluk grafiği, çeşitlilik tablosu, düzeltilen/bozulan, maliyet tablosu, sonuç | **Akif Şenyiğit** | yaklaşık 4 dk |
+| 18 | Sorular | Herkes kendi kısmıyla ilgili soruları cevaplar; olası sorular Bölüm A6'da | **Herkes** | sunumdan sonra |
 
 **Geçişler:**
-- Abdulvahap 7. slaytı üç soruyu sayarak kapatır.
-- Akif 14. slaytı "yani ortalama yardım ediyor, ama maliyeti ne?" diyerek kapatır.
-- Kerem oradan devam eder.
+- Kerem 6. slaytı "Şimdi yöntemimizi Abdulvahap anlatacak." diyerek kapatır.
+- Abdulvahap 10. slaytı "Şimdi sonuçları Akif gösterecek." diyerek kapatır.
 
-**Birlikte bir kez prova yapın:** sunumu tam ekranda açın (tarayıcıda açıp F11'e basın). Slaytlar arasında ok tuşları ya da boşluk tuşuyla geçin.
+**Birlikte süre tutarak prova yapın** ve 10 dakikada ya da biraz altında kalın. Sunumu tarayıcıda açıp tam ekran için F11'e basın; slaytlar arasında ok tuşları ya da boşluk tuşuyla geçin.
+
+**Kod**, her adımı açıklamalarla anlatan ve tüm sonuçları gösteren `ensemble_diversity.ipynb` notebook'unda; ders, kodun notebook biçiminde olmasını istiyor.

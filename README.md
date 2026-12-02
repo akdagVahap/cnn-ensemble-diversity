@@ -35,8 +35,9 @@ The full write-up is in the [report (PDF)](report/report.pdf).
 
 | | |
 |---|---|
+| [`ensemble_diversity.ipynb`](ensemble_diversity.ipynb) | **Main notebook:** every step from data to results, with explanations and outputs |
 | [`report/report.pdf`](report/report.pdf) | Final report (source: [`report/report_draft.md`](report/report_draft.md)) |
-| [`slides/ensemble-diversity.html`](slides/ensemble-diversity.html) | Presentation. Open it in a browser; arrow keys to navigate, F11 for full screen |
+| [`slides/ensemble-diversity.html`](slides/ensemble-diversity.html) | 10-minute presentation in three sections (Introduction, Methodology, Results). Open it in a browser; arrow keys to navigate, F11 for full screen |
 | [`docs/project_guide.pdf`](docs/project_guide.pdf) · [Türkçe](docs/project_guide_tr.pdf) | Background, results and likely questions |
 | [`docs/presenter_notes.pdf`](docs/presenter_notes.pdf) · [Türkçe](docs/presenter_notes_tr.pdf) | Slide-by-slide presenter notes |
 | [`docs/timing_protocol.md`](docs/timing_protocol.md) | How inference latency was measured |
@@ -46,6 +47,7 @@ The full write-up is in the [report (PDF)](report/report.pdf).
 ## Repository layout
 
 ```
+ensemble_diversity.ipynb   main notebook: data, model, training, analysis and timing in one place
 config.py                  fixed settings: normalization, recipe, seeds (shared by all code)
 model.py                   the CNN architecture (421,642 parameters)
 data.py                    Fashion-MNIST loading and seeded bootstrap sampling
@@ -62,6 +64,8 @@ report/  slides/  docs/    report, presentation and supporting documents
 ```
 
 ## Reproducing the results
+
+The simplest way is to run [`ensemble_diversity.ipynb`](ensemble_diversity.ipynb) from top to bottom. By default it reuses the trained models in `outputs/`, so every number matches the report; set `RETRAIN = True` in its settings cell to train all six models again. The steps below do the same with the stand-alone scripts.
 
 Requires Python 3 with PyTorch and torchvision for training and timing, and NumPy and Matplotlib for the analysis. Trained checkpoints and probabilities are not stored in this repository; step 1 creates them in `outputs/`.
 

@@ -280,6 +280,69 @@ img, video, canvas, svg { max-width: 100%; max-height: 100%; }
 .concl p b { font-weight: 700; }
 
 /* ===========================================
+   LIBRARY TILES (introduction)
+   =========================================== */
+.libs { position: absolute; left: var(--pad); right: var(--pad); top: 700px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+.libs div { border-top: 6px solid var(--ink); padding-top: 18px; }
+.libs b { display: block; font: 900 40px/1 var(--font-display); letter-spacing: -0.02em; }
+.libs span { display: block; margin-top: 10px; font: 600 22px/1.3 var(--font-body); color: var(--muted); }
+.libs-label { position: absolute; left: var(--pad); top: 650px; }
+
+/* ===========================================
+   TEAM CARDS
+   =========================================== */
+.team3 { position: absolute; left: var(--pad); right: var(--pad); top: 330px; bottom: 130px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+.team3 > div { padding: 40px 40px; display: flex; flex-direction: column; gap: 18px; border-top: 8px solid var(--ink); background: var(--soft); }
+.team3 > div.hl { border-top-color: var(--red); }
+.team3 h3 { font: 900 46px/1.05 var(--font-display); letter-spacing: -0.02em; }
+.team3 .role { font: 700 22px var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--red); }
+.team3 ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.team3 li { font: 400 28px/1.3 var(--font-body); padding-left: 28px; position: relative; }
+.team3 li::before { content: ""; position: absolute; left: 0; top: 16px; width: 14px; height: 4px; background: var(--ink); }
+.team3 .presents { margin-top: auto; font: 700 24px var(--font-body); color: var(--muted); }
+
+/* ===========================================
+   FLOWCHART (methodology)
+   Boxes are positioned on the 1920x1080 stage; the SVG draws the arrows.
+   =========================================== */
+.flow { position: absolute; inset: 0; }
+.flow .box { position: absolute; width: 360px; height: 200px; padding: 22px 26px; border: 4px solid var(--ink); background: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+.flow .box.dark { background: var(--ink); color: #fff; }
+.flow .box.red { background: var(--red); border-color: var(--red); color: #fff; }
+.flow .box .n { font: 900 26px var(--font-display); color: var(--red); }
+.flow .box.dark .n, .flow .box.red .n { color: #fff; opacity: .75; }
+.flow .box b { font: 800 32px/1.08 var(--font-display); letter-spacing: -0.01em; }
+.flow .box span { font: 600 21px/1.3 var(--font-body); }
+.flow svg { position: absolute; inset: 0; width: 1920px; height: 1080px; max-width: none; max-height: none; pointer-events: none; }
+.flow svg path { fill: none; stroke: var(--red); stroke-width: 6; }
+.flow svg polygon { fill: var(--red); }
+
+/* ===========================================
+   METRIC CARDS (results)
+   =========================================== */
+.metrics { position: absolute; left: var(--pad); right: var(--pad); top: 330px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px 48px; }
+.metrics div { border-left: 8px solid var(--ink); padding: 8px 0 8px 30px; }
+.metrics div.r { border-left-color: var(--red); }
+.metrics b { display: block; font: 900 42px/1.1 var(--font-display); letter-spacing: -0.02em; }
+.metrics span { display: block; margin-top: 10px; font: 400 28px/1.35 var(--font-body); }
+
+/* ===========================================
+   DATA TABLES (results)
+   =========================================== */
+.dtable { position: absolute; left: var(--pad); top: 330px; border-collapse: collapse; font: 600 30px var(--font-body); }
+.dtable th { font: 800 24px var(--font-body); letter-spacing: .08em; text-transform: uppercase; text-align: right; padding: 0 0 14px 60px; border-bottom: 4px solid var(--ink); }
+.dtable th:first-child { text-align: left; padding-left: 0; }
+.dtable th.b { color: var(--red); }
+.dtable td { padding: 13px 0 13px 60px; border-bottom: 2px solid var(--line); text-align: right; font: 800 32px var(--font-display); }
+.dtable td:first-child { text-align: left; padding-left: 0; font: 600 30px var(--font-body); }
+.dtable tr.em td { font-weight: 900; border-bottom: 4px solid var(--ink); }
+.dtable tr.em td:first-child { font-weight: 700; }
+.callout { position: absolute; right: var(--pad); top: 330px; width: 560px; padding: 40px 42px; background: var(--ink); color: #fff; display: flex; flex-direction: column; gap: 20px; }
+.callout.red { background: var(--red); }
+.callout b { font: 900 44px/1.1 var(--font-display); letter-spacing: -0.02em; }
+.callout p { font: 400 28px/1.4 var(--font-body); }
+
+/* ===========================================
    ENTRANCE ANIMATIONS
    .reveal elements rise in; .d1-.d6 stagger them.
    =========================================== */
@@ -315,7 +378,7 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(255, 51, 0, .5)
 <div class="deck-viewport">
 <main class="deck-stage" id="deckStage">
 
-<!-- ===================== 01 TITLE ===================== -->
+<!-- ===================== TITLE ===================== -->
 <section class="slide title">
     <div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
     <div class="top reveal d1"><span>Introduction to Deep Learning</span><span><b>Fashion-MNIST</b> · Ensemble study</span></div>
@@ -325,20 +388,29 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(255, 51, 0, .5)
     <div class="block reveal d2"><div class="bars"><i></i><i></i><i></i><i class="mean"></i></div>
         <div class="stat">93.10%<small>Seed ensemble accuracy</small></div></div>
 </section>
-
-<!-- ===================== 02 THE IDEA ===================== -->
-<section class="slide">
-    <div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="top"><span>The idea</span><span class="pg">02</span></div>
-    <p class="stmt reveal d1">Three models that make <em>different</em> mistakes can outvote each other’s errors.</p>
-    <p class="stmt-sub reveal d3">But three models also take <b>three times as long</b> to run. Is it worth it?</p>
+<!-- ===================== DIVIDER: INTRODUCTION ===================== -->
+<section class="slide divider">
+    <div class="top"><span>Section 01</span><span class="pg">02</span></div>
+    <div class="big reveal d1">01</div>
+    <div class="label reveal d2">Introduction</div>
+    <p class="q reveal d3">Data, model, libraries and team · <b>Kerem Can Baş</b></p>
 </section>
-
-<!-- ===================== 03 DATASET ===================== -->
+<!-- ===================== THE QUESTION ===================== -->
 <section class="slide">
     <div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="top"><span>Setup · Data</span><span class="pg">03</span></div>
-    <h2 class="h2 reveal d1">Fashion-MNIST: <em>clothes</em>, not digits</h2>
+    <div class="top"><span>01 · Introduction</span><span class="pg">03</span></div>
+    <h2 class="h2 reveal d1">Can three models that make <em>different</em> mistakes beat each one?</h2>
+    <div class="qs" style="top:400px">
+        <div class="reveal d2"><div class="n">01</div><h3>Accuracy</h3><p>Does each ensemble beat every one of its members?</p></div>
+        <div class="reveal d3"><div class="n">02</div><h3>Diversity</h3><p>Do the models make different mistakes, and does that explain the gain?</p></div>
+        <div class="reveal d4"><div class="n">03</div><h3>Cost</h3><p>Three models take three times as long to run. Is the gain worth it?</p></div>
+    </div>
+</section>
+<!-- ===================== DATA ===================== -->
+<section class="slide">
+    <div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="top"><span>01 · Introduction</span><span class="pg">04</span></div>
+    <h2 class="h2 reveal d1">Data: Fashion-MNIST, <em>clothes</em> not digits</h2>
     <div class="stats">
         <div class="reveal d2"><div class="num">70,000</div><p>grayscale images</p></div>
         <div class="reveal d3"><div class="num">28×28</div><p>pixels each</p></div>
@@ -351,39 +423,72 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(255, 51, 0, .5)
     </div>
     <p class="note reveal d6">Red: upper-body classes that look alike and are easy to confuse.</p>
 </section>
-
-<!-- ===================== 04 MODEL ===================== -->
+<!-- ===================== MODEL AND LIBRARIES ===================== -->
 <section class="slide">
     <div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="top"><span>Setup · Model</span><span class="pg">04</span></div>
-    <h2 class="h2 reveal d1">One small CNN, trained <em>six times</em></h2>
-    <div class="pipe reveal d2">
+    <div class="top"><span>01 · Introduction</span><span class="pg">05</span></div>
+    <h2 class="h2 reveal d1">Model: one small CNN, trained <em>six times</em></h2>
+    <div class="pipe reveal d2" style="top:330px">
         <div class="blk" style="width:190px"><b>Input</b><span>28×28×1<br>image</span></div>
         <div class="arr">→</div>
         <div class="blk fill" style="width:290px"><b>Conv 3×3, 32</b><span>ReLU · max-pool<br>→ 14×14×32</span></div>
         <div class="arr">→</div>
         <div class="blk fill" style="width:290px"><b>Conv 3×3, 64</b><span>ReLU · max-pool<br>→ 7×7×64</span></div>
         <div class="arr">→</div>
-        <div class="blk fill" style="width:250px"><b>Dense 128</b><span>flatten 3,136<br>ReLU</span></div>
+        <div class="blk fill" style="width:250px"><b>Dense 128</b><span>421,642<br>parameters</span></div>
         <div class="arr">→</div>
         <div class="blk out" style="width:250px"><b>10 classes</b><span>softmax<br>probabilities</span></div>
     </div>
-    <div class="facts reveal d4">
-        <div><b>421,642</b><span>parameters</span></div>
-        <div><b>Adam</b><span>learning rate 0.001</span></div>
-        <div><b>128</b><span>batch size</span></div>
-        <div><b>10</b><span>epochs, no tuning</span></div>
-        <div><b>T4 GPU</b><span>Google Colab</span></div>
+    <span class="kicker libs-label reveal d3">Libraries and tools</span>
+    <div class="libs reveal d4">
+        <div><b>PyTorch</b><span>model, training, inference</span></div>
+        <div><b>torchvision</b><span>Fashion-MNIST loading</span></div>
+        <div><b>NumPy</b><span>ensembling and metrics</span></div>
+        <div><b>Matplotlib</b><span>figures</span></div>
+        <div><b>Jupyter · Colab</b><span>notebook, T4 GPU training</span></div>
     </div>
-    <p class="note reveal d5">Every model uses exactly the same architecture and training recipe. Only the source of randomness changes.</p>
 </section>
-
-<!-- ===================== 05 DIVERSITY ===================== -->
+<!-- ===================== TEAM ===================== -->
 <section class="slide">
     <div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="top"><span>Setup · Diversity</span><span class="pg">05</span></div>
+    <div class="top"><span>01 · Introduction</span><span class="pg">06</span></div>
+    <h2 class="h2 reveal d1">Who did <em>what</em></h2>
+    <div class="team3">
+        <div class="reveal d2"><span class="role">Models and training</span><h3>Abdulvahap Akdağ</h3>
+            <ul><li>Data pipeline and bootstrap sampling</li><li>CNN and training recipe</li><li>Trained all six models on Colab</li></ul>
+            <span class="presents">Presents: Methodology</span></div>
+        <div class="reveal d3"><span class="role">Accuracy and diversity</span><h3>Akif Şenyiğit</h3>
+            <ul><li>Ensemble averaging and accuracy</li><li>Disagreement and error analysis</li><li>Result figures and tables</li></ul>
+            <span class="presents">Presents: Results</span></div>
+        <div class="hl reveal d4"><span class="role">Cost and coordination</span><h3>Kerem Can Baş</h3>
+            <ul><li>Project plan and fixed design</li><li>Inference-time benchmark</li><li>Report and presentation</li></ul>
+            <span class="presents">Presents: Introduction</span></div>
+    </div>
+</section>
+<!-- ===================== DIVIDER: METHODOLOGY ===================== -->
+<section class="slide divider">
+    <div class="top"><span>Section 02</span><span class="pg">07</span></div>
+    <div class="big reveal d1">02</div>
+    <div class="label reveal d2">Methodology</div>
+    <p class="q reveal d3">Step by step, from data to results · <b>Abdulvahap Akdağ</b></p>
+</section>
+<!-- ===================== FLOWCHART ===================== -->
+<section class="slide">
+    <div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="top"><span>02 · Methodology</span><span class="pg">08</span></div>
+    <h2 class="h2 reveal d1">The pipeline, <em>step by step</em></h2>
+    <div class="flow reveal d2">
+        <svg viewBox="0 0 1920 1080" aria-hidden="true"><path d="M462 420 L526 420"/><polygon points="542,420 522,408 522,432"/><path d="M462 750 L526 750"/><polygon points="542,750 522,738 522,762"/><path d="M914 420 L978 420"/><polygon points="994,420 974,408 974,432"/><path d="M914 750 L978 750"/><polygon points="994,750 974,738 974,762"/><path d="M1366 420 L1430 420"/><polygon points="1446,420 1426,408 1426,432"/><path d="M1366 750 L1430 750"/><polygon points="1446,750 1426,738 1426,762"/><path d="M1632 526 L1632 585 L276 585 L276 634"/><polygon points="276,648 264,628 288,628"/></svg>
+        <div class="box " style="left:96px; top:320px"><span class="n">01</span><b>Load data</b><span>Fashion-MNIST, normalize,<br>60k train / 10k test</span></div><div class="box dark" style="left:548px; top:320px"><span class="n">02</span><b>Create diversity</b><span>A: seeds 0, 1, 2<br>B: 3 bootstrap samples</span></div><div class="box dark" style="left:1000px; top:320px"><span class="n">03</span><b>Train 6 CNNs</b><span>Adam, lr 0.001, batch 128,<br>10 epochs, Colab T4</span></div><div class="box " style="left:1452px; top:320px"><span class="n">04</span><b>Save outputs</b><span>weights + test-set<br>probabilities (10,000×10)</span></div><div class="box red" style="left:96px; top:650px"><span class="n">05</span><b>Average</b><span>mean of 3 probability<br>vectors → argmax</span></div><div class="box " style="left:548px; top:650px"><span class="n">06</span><b>Accuracy</b><span>members vs. ensemble,<br>gain over best member</span></div><div class="box " style="left:1000px; top:650px"><span class="n">07</span><b>Diversity</b><span>disagreement,<br>corrected vs. broken</span></div><div class="box " style="left:1452px; top:650px"><span class="n">08</span><b>Inference time</b><span>1 model vs. 3 models,<br>RTX 4060, 20 runs</span></div>
+    </div>
+    <p class="note reveal d3">Steps 1–4 run once per model (six models). Steps 5–8 work only from the saved outputs, so no model is retrained.</p>
+</section>
+<!-- ===================== DIVERSITY STRATEGIES ===================== -->
+<section class="slide">
+    <div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="top"><span>02 · Methodology</span><span class="pg">09</span></div>
     <h2 class="h2 reveal d1">Two ways to make the models <em>differ</em></h2>
-    <div class="duo">
+    <div class="duo" style="bottom:190px">
         <div class="panel a reveal d2">
             <span class="kicker">Ensemble A · A1, A2, A3</span>
             <h3>Different seeds</h3>
@@ -403,13 +508,13 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(255, 51, 0, .5)
             </ul>
         </div>
     </div>
+    <p class="note reveal d4" style="font-size:26px; color:var(--ink)">Same recipe for all six: cross-entropy loss, Adam (lr 0.001), batch 128, 10 epochs, no tuning. The test set is used only once, at the end.</p>
 </section>
-
-<!-- ===================== 06 AVERAGING ===================== -->
+<!-- ===================== AVERAGING ===================== -->
 <section class="slide">
     <div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="top"><span>Setup · Combining</span><span class="pg">06</span></div>
-    <h2 class="h2 reveal d1">Averaging the <em>probabilities</em></h2>
+    <div class="top"><span>02 · Methodology</span><span class="pg">10</span></div>
+    <h2 class="h2 reveal d1">Combining: average the <em>probabilities</em></h2>
     <div class="avg">
         <div class="col reveal d2"><h4>Model 1</h4>
             <div class="row win"><span>Shirt</span><div class="track"><div class="fill" style="width:55%"></div></div><span>0.55</span></div>
@@ -430,31 +535,29 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(255, 51, 0, .5)
     </div>
     <p class="note reveal d6">Illustrative example for one test image whose true class is T-shirt/top. Other classes omitted.</p>
 </section>
-
-<!-- ===================== 07 THREE QUESTIONS ===================== -->
+<!-- ===================== DIVIDER: RESULTS ===================== -->
+<section class="slide divider">
+    <div class="top"><span>Section 03</span><span class="pg">11</span></div>
+    <div class="big reveal d1">03</div>
+    <div class="label reveal d2">Results</div>
+    <p class="q reveal d3">Metrics, tables and graphs · <b>Akif Şenyiğit</b></p>
+</section>
+<!-- ===================== METRICS ===================== -->
 <section class="slide">
     <div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="top"><span>Research questions</span><span class="pg">07</span></div>
-    <h2 class="h2 reveal d1">Three questions</h2>
-    <div class="qs">
-        <div class="reveal d2"><div class="n">01</div><h3>Accuracy</h3><p>Does each ensemble beat every one of its members?</p></div>
-        <div class="reveal d3"><div class="n">02</div><h3>Diversity</h3><p>Do the models make different mistakes, and does that explain the gain?</p></div>
-        <div class="reveal d4"><div class="n">03</div><h3>Cost</h3><p>Is the gain worth the extra inference time?</p></div>
+    <div class="top"><span>03 · Results</span><span class="pg">12</span></div>
+    <h2 class="h2 reveal d1">The metrics we <em>used</em></h2>
+    <div class="metrics">
+        <div class="reveal d2"><b>Accuracy and gain</b><span>Share of the 10,000 test images classified correctly; gain = ensemble − best member, in points.</span></div>
+        <div class="reveal d3"><b>Pairwise disagreement</b><span>Share of test images on which two members predict different classes.</span></div>
+        <div class="r reveal d4"><b>Corrected vs. broken</b><span>Ensemble right although a member was wrong, vs. ensemble wrong although a member was right.</span></div>
+        <div class="r reveal d5"><b>Latency multiplier</b><span>Time for the 3-model ensemble ÷ time for one model, on the full test set.</span></div>
     </div>
 </section>
-
-<!-- ===================== 08 DIVIDER: ACCURACY ===================== -->
-<section class="slide divider">
-    <div class="top"><span>Results</span><span class="pg">08</span></div>
-    <div class="big reveal d1">01</div>
-    <div class="label reveal d2">Accuracy</div>
-    <p class="q reveal d3">Does each ensemble beat every one of its members?</p>
-</section>
-
-<!-- ===================== 09 ACCURACY CHART ===================== -->
+<!-- ===================== ACCURACY CHART ===================== -->
 <section class="slide">
     <div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="top"><span>01 · Accuracy</span><span class="pg">09</span></div>
+    <div class="top"><span>03 · Results</span><span class="pg">13</span></div>
     <h2 class="h2 reveal d1">Both ensembles beat <em>every</em> member</h2>
     <!-- Bar widths: (accuracy − 89) × 168 px, so the 840 px axis runs from 89% to 94% -->
     <div class="chart">
@@ -474,34 +577,31 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(255, 51, 0, .5)
     </div>
     <p class="note reveal d5">Test accuracy (%) on 10,000 images. The axis starts at 89% to make the differences visible.</p>
 </section>
-
-<!-- ===================== 10 DIVIDER: DIVERSITY ===================== -->
-<section class="slide divider">
-    <div class="top"><span>Results</span><span class="pg">10</span></div>
-    <div class="big reveal d1">02</div>
-    <div class="label reveal d2">Diversity</div>
-    <p class="q reveal d3">Do the models make different mistakes, and does that explain the gain?</p>
-</section>
-
-<!-- ===================== 11 DISAGREEMENT ===================== -->
+<!-- ===================== DIVERSITY TABLE ===================== -->
 <section class="slide">
     <div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="top"><span>02 · Diversity</span><span class="pg">11</span></div>
-    <h2 class="h2 reveal d1">They disagree on <em>~7%</em> of images</h2>
-    <div class="split3">
-        <div class="reveal d2"><span class="kicker">Ensemble A · seeds</span><div class="num">6.94%</div>
-            <table><tr><td>All three agree</td><td>89.91%</td></tr><tr><td>Two against one</td><td>9.45%</td></tr><tr><td>All three differ</td><td>0.64%</td></tr></table></div>
-        <div class="b reveal d3"><span class="kicker">Ensemble B · bootstrap</span><div class="num red">7.36%</div>
-            <table><tr><td>All three agree</td><td>89.27%</td></tr><tr><td>Two against one</td><td>10.11%</td></tr><tr><td>All three differ</td><td>0.62%</td></tr></table></div>
+    <div class="top"><span>03 · Results</span><span class="pg">14</span></div>
+    <h2 class="h2 reveal d1">B disagrees <em>more</em>, but gains less</h2>
+    <table class="dtable reveal d2">
+        <tr><th>% of test images</th><th>Ensemble A</th><th class="b">Ensemble B</th></tr>
+        <tr><td>Mean pairwise disagreement</td><td>6.94</td><td>7.36</td></tr>
+        <tr><td>All three wrong</td><td>4.05</td><td>4.54</td></tr>
+        <tr><td>Corrected by the ensemble</td><td>6.40</td><td>6.46</td></tr>
+        <tr><td>Broken by the ensemble</td><td>2.85</td><td>3.37</td></tr>
+        <tr class="em"><td>Net effect</td><td>+3.55</td><td>+3.09</td></tr>
+    </table>
+    <div class="callout red reveal d3">
+        <b>Why? Weaker members.</b>
+        <p>Bootstrap models see repeated images and overfit: 98.1% training but 90.96% test accuracy, vs. 96.3% and 91.76% for seed models.</p>
+        <p>Weak majorities outvote the correct member more often.</p>
     </div>
-    <p class="note reveal d4">Big number: average share of test images on which two members predict different classes. Bootstrap models disagree more.</p>
+    <p class="note reveal d4">Diversity only helps if each member stays accurate.</p>
 </section>
-
-<!-- ===================== 12 CORRECTED VS BROKEN ===================== -->
+<!-- ===================== CORRECTED VS BROKEN ===================== -->
 <section class="slide">
     <div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="top"><span>02 · Diversity</span><span class="pg">12</span></div>
-    <h2 class="h2 reveal d1">More disagreement, but <em>less</em> gain</h2>
+    <div class="top"><span>03 · Results</span><span class="pg">15</span></div>
+    <h2 class="h2 reveal d1">Averaging fixes far more than it <em>breaks</em></h2>
     <!-- Bar widths: 1 px per test image -->
     <div class="chart" style="top:320px">
         <div class="r"><span class="lab">Corrected · A</span><div class="bar" style="width:640px"></div><span class="val">640</span></div>
@@ -515,144 +615,45 @@ body.editing [contenteditable="true"] { outline: 2px dashed rgba(255, 51, 0, .5)
         <div class="reveal d3"><p><b>Corrected:</b> the ensemble is right although at least one member was wrong.</p></div>
         <div class="b reveal d4"><p><b>Broken:</b> the ensemble is wrong although at least one member was right.</p></div>
     </div>
-    <p class="note reveal d5">Both ensembles fix almost the same number of images. Ensemble B breaks 52 more, so its net gain is smaller.</p>
+    <p class="note reveal d5">Number of test images out of 10,000. B fixes about as many as A, but breaks 52 more.</p>
 </section>
-
-<!-- ===================== 13 WHY B BREAKS MORE ===================== -->
+<!-- ===================== COST TABLE ===================== -->
 <section class="slide">
     <div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="top"><span>02 · Diversity</span><span class="pg">13</span></div>
-    <h2 class="h2 reveal d1">Why? The bootstrap models are <em>weaker</em></h2>
-    <div class="duo" style="top:330px; bottom:200px">
-        <div class="panel light reveal d2">
-            <span class="kicker">Seed models (A)</span>
-            <div class="split-n"><div class="num">96.3%</div><p class="body muted">training accuracy</p></div>
-            <div class="split-n"><div class="num">91.76%</div><p class="body muted">test accuracy (average)</p></div>
-        </div>
-        <div class="panel light reveal d3" style="border-left:8px solid var(--red)">
-            <span class="kicker red">Bootstrap models (B)</span>
-            <div class="split-n"><div class="num red">98.1%</div><p class="body muted">training accuracy</p></div>
-            <div class="split-n"><div class="num red">90.96%</div><p class="body muted">test accuracy (average)</p></div>
-        </div>
-    </div>
-    <p class="note reveal d4" style="width:1700px; font-size:26px; color:var(--ink)">Repeated images let the bootstrap models memorize more (overfitting). When a weak majority outvotes the one correct member, the ensemble breaks the prediction. <b>Diversity only helps if each member stays accurate.</b></p>
-</section>
-
-<!-- ===================== 14 THE CEILING ===================== -->
-<section class="slide">
-    <div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="top"><span>02 · Diversity</span><span class="pg">14</span></div>
-    <h2 class="h2 reveal d1"><em>4%</em> of images no average can fix</h2>
-    <div style="position:absolute; left:96px; top:340px; width:900px">
-        <div class="reveal d2"><span class="kicker">Wrong for all three members · Ensemble A</span><div class="num">405 <span class="muted" style="font-size:48px">images (4.05%)</span></div></div>
-        <!-- Segment widths: 900 px / 405 images ≈ 2.22 px per image -->
-        <div class="stack reveal d3">
-            <i style="width:340px; background:var(--red)"></i><i style="width:149px; background:var(--ink)"></i><i style="width:136px; background:#555"></i><i style="width:102px; background:#999"></i><i style="width:173px; background:#d9d9d6"></i>
-        </div>
-        <div class="legend reveal d4">
-            <span style="--c:var(--red)">Shirt · 153</span><span style="--c:var(--ink)">T-shirt/top · 67</span>
-            <span style="--c:#555">Pullover · 61</span><span style="--c:#999">Coat · 46</span>
-            <span style="--c:#d9d9d6">Other classes · 78</span>
-        </div>
-    </div>
-    <div style="position:absolute; right:96px; top:340px; width:700px">
-        <span class="kicker reveal d2">Per class: best member A1 → Ensemble A</span>
-        <div class="reveal d3" style="margin-top:20px">
-            <div class="cls"><span>Pullover</span><span class="muted">85.4% → 89.7%</span><b>+4.3</b></div>
-            <div class="cls"><span>Dress</span><span class="muted">90.1% → 94.2%</span><b>+4.1</b></div>
-            <div class="cls"><span>T-shirt/top</span><span class="muted">86.7% → 89.9%</span><b>+3.2</b></div>
-            <div class="cls"><span>Shirt</span><span class="muted">76.2% → 75.6%</span><b class="red">−0.6</b></div>
-        </div>
-    </div>
-    <p class="note reveal d5">Ensemble B: 454 images (4.54%). Shirt stays the hardest class, even for the ensemble.</p>
-</section>
-
-<!-- ===================== 15 DIVIDER: COST ===================== -->
-<section class="slide divider">
-    <div class="top"><span>Results</span><span class="pg">15</span></div>
-    <div class="big reveal d1">03</div>
-    <div class="label reveal d2">Cost</div>
-    <p class="q reveal d3">Is the gain worth the extra inference time?</p>
-</section>
-
-<!-- ===================== 16 LATENCY ===================== -->
-<section class="slide">
-    <div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="top"><span>03 · Cost</span><span class="pg">16</span></div>
+    <div class="top"><span>03 · Results</span><span class="pg">16</span></div>
     <h2 class="h2 reveal d1">Three models, <em>three times</em> the time</h2>
-    <!-- Bar widths: 6.2 px per millisecond (true scale) -->
-    <div class="chart" style="top:330px">
-        <div class="r"><span class="lab">Single · A</span><div class="bar ghost" style="width:281px"></div><span class="val">45.3 ms</span></div>
-        <div class="r ens"><span class="lab">Ensemble A</span><div class="bar" style="width:835px"></div><span class="val">134.7 ms</span></div>
-        <div class="r gap"><span class="lab">Single · B</span><div class="bar b ghost" style="width:282px"></div><span class="val">45.5 ms</span></div>
-        <div class="r ens"><span class="lab">Ensemble B</span><div class="bar b" style="width:836px"></div><span class="val">134.9 ms</span></div>
+    <table class="dtable reveal d2">
+        <tr><th>Full test set, RTX 4060</th><th>Ensemble A</th><th class="b">Ensemble B</th></tr>
+        <tr><td>One model (ms)</td><td>45.3</td><td>45.5</td></tr>
+        <tr><td>Ensemble of three (ms)</td><td>134.7</td><td>134.9</td></tr>
+        <tr class="em"><td>Latency multiplier</td><td>×2.98</td><td>×2.96</td></tr>
+        <tr><td>Accuracy gain (points)</td><td>+1.13</td><td>+0.59</td></tr>
+        <tr><td>Best member's errors removed</td><td>14.1%</td><td>7.0%</td></tr>
+    </table>
+    <div class="callout reveal d3">
+        <b>Worth it for A, not B</b>
+        <p>A removes 1 in 7 of the best model's errors for only 0.009 ms extra per image.</p>
+        <p>B pays the same 3× cost for half the gain.</p>
     </div>
-    <div class="facts" style="top:690px; grid-template-columns:repeat(3, 1fr)">
-        <div class="reveal d3"><b>×2.98 / ×2.96</b><span>latency multiplier, A / B</span></div>
-        <div class="reveal d4"><b>+0.009 ms</b><span>extra time per image</span></div>
-        <div class="reveal d5"><b>≈ 0</b><span>cost of averaging itself</span></div>
-    </div>
-    <p class="note reveal d6">Full 10,000-image test set · NVIDIA RTX 4060 · batch 256 · 5 warm-up + 20 timed runs · models run one after another.</p>
+    <p class="note reveal d4">5 warm-up + 20 timed runs, batch 256, models run one after another.</p>
 </section>
-
-<!-- ===================== 17 VERDICT ===================== -->
+<!-- ===================== CONCLUSION ===================== -->
 <section class="slide">
     <div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="top"><span>03 · Cost</span><span class="pg">17</span></div>
-    <h2 class="h2 reveal d1">Is the extra cost <em>worth it?</em></h2>
-    <div class="duo" style="top:330px; bottom:180px">
-        <div class="panel a reveal d2">
-            <span class="kicker">Ensemble A · seeds</span>
-            <h3>Yes, when accuracy matters</h3>
-            <ul>
-                <li>+1.13 points: removes 1 in 7 of the best model’s errors</li>
-                <li>Only 0.009 ms extra per image on our GPU</li>
-            </ul>
-        </div>
-        <div class="panel b reveal d3">
-            <span class="kicker">Ensemble B · bootstrap</span>
-            <h3>Hard to justify</h3>
-            <ul>
-                <li>Same 3× cost for half the gain (+0.59)</li>
-                <li>Just 0.14 points above one seed model (A1)</li>
-            </ul>
-        </div>
-    </div>
-    <p class="note reveal d4" style="font-size:26px; color:var(--ink)">If every millisecond counts (high-volume serving, small devices), one full-data model is the better choice.</p>
-</section>
-
-<!-- ===================== 18 LIMITATIONS ===================== -->
-<section class="slide">
-    <div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="top"><span>Limitations</span><span class="pg">18</span></div>
-    <h2 class="h2 reveal d1">What this study <em>doesn’t</em> show</h2>
-    <div class="tiles">
-        <div class="reveal d2"><b>One architecture</b><span>A different CNN could gain more or less.</span></div>
-        <div class="reveal d3"><b>One dataset</b><span>Results are for Fashion-MNIST only.</span></div>
-        <div class="reveal d4"><b>Three models</b><span>Ensemble size was not varied.</span></div>
-        <div class="reveal d4"><b>One run each</b><span>Small A-vs-B differences are not tested for significance.</span></div>
-        <div class="reveal d5"><b>Sequential only</b><span>Running models in parallel would change the cost.</span></div>
-        <div class="reveal d6"><b>One machine</b><span>Latency was measured on a single GPU.</span></div>
-    </div>
-</section>
-
-<!-- ===================== 19 CONCLUSION ===================== -->
-<section class="slide">
-    <div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="top"><span>Conclusion</span><span class="pg">19</span></div>
+    <div class="top"><span>03 · Results</span><span class="pg">17</span></div>
     <h2 class="h2 reveal d1">Diversity helps, <em>if</em> members stay strong</h2>
     <div class="concl">
         <div class="reveal d2"><span class="n">01</span><h3>Accuracy</h3><p>Both ensembles beat every member: <b>93.10%</b> (A, +1.13) and <b>92.11%</b> (B, +0.59).</p></div>
         <div class="reveal d3"><span class="n">02</span><h3>Diversity</h3><p>Averaging fixes far more than it breaks. More disagreement did <b>not</b> mean more gain: B’s weaker members broke more predictions.</p></div>
         <div class="reveal d4"><span class="n">03</span><h3>Cost</h3><p>About <b>3×</b> the inference time. Worth it for the seed ensemble when accuracy matters; not for the bootstrap ensemble.</p></div>
     </div>
+    <p class="note reveal d5">Limits: one architecture, one dataset, three models, one training run each, one machine for timing.</p>
 </section>
-
-<!-- ===================== 20 QUESTIONS ===================== -->
+<!-- ===================== QUESTIONS ===================== -->
 <section class="slide title">
     <div class="grid"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="top"><span>Introduction to Deep Learning</span><span class="pg">20</span></div>
-    <h1 class="reveal d1" style="top:330px">Thank you</h1>
+    <div class="top"><span>Introduction to Deep Learning</span><span class="pg">18</span></div>
+    <h1 class="reveal d1" style="top:330px">Thank you. <em>Questions?</em></h1>
     <p class="team reveal d3">Abdulvahap Akdağ · Akif Şenyiğit · Kerem Can Baş</p>
     <div class="block reveal d2"><div class="bars"><i></i><i></i><i></i><i class="mean"></i></div>
         <div class="stat">×2.97<small>Cost of three votes</small></div></div>

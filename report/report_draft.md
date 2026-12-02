@@ -176,6 +176,25 @@ The best member's error rate is 8.03% for A1 and 8.48% for B3, so the gains in t
 
 **RQ3: Cost.** Sequential ensemble inference is 2.98× (A) and 2.96× (B) as slow as a single model. The seed-diversity ensemble's +1.13 pp justifies this cost when accuracy matters and some extra latency is acceptable; the bootstrap ensemble's +0.59 pp does not, since a single full-data model comes within 0.14 pp of it at one third of the cost.
 
+
+## Use of AI Tools and Author Contributions
+
+**AI tools.** As required by the course, we disclose that AI assistants were used throughout this project: **Claude** (Anthropic), used through the Claude Code assistant, and **Gemini** (Google). They were used to:
+- draft the project plan, the experimental specification and the task breakdown;
+- write and review code: the training pipeline, the analysis and benchmark scripts, and the project notebook;
+- draft and edit the text of this report, the presentation slides and the team's preparation guides;
+- check reference details and links.
+
+The complete dialogues with these tools are submitted together with the project.
+
+**Our own contributions.** The team made the decisions and carried out the work that the results depend on:
+- **All members:** chose the research questions and the scope, agreed on every fixed design decision before training (architecture, seeds, recipe, metrics, file formats), reviewed the results and the written material, and present the project.
+- **Abdulvahap Akdağ:** set up the training pipeline and trained all six models on Google Colab.
+- **Akif Şenyiğit:** carried out and checked the accuracy and diversity analysis and its tables and figures.
+- **Kerem Can Baş:** coordinated the project and its task division, ran the inference-time benchmark on his own GPU, and assembled the report and presentation.
+
+Every number in this report was produced by code that we ran, and was checked against the saved output files.
+
 ---
 
 ## References

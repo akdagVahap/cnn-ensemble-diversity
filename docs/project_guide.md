@@ -372,21 +372,19 @@ For one test image, write ✓/✗ for each member and for the ensemble:
 
 ## Part E: Presentation plan
 
-Each member presents the slides closest to their own work. The slide numbers match the deck (`slides/ensemble-diversity.html`).
+The course requires three sections (Introduction, Methodology, Results), each presented by a different member, and the talk must fit in **10 minutes** (timing is 20% of the grade). Slide numbers match the deck (`slides/ensemble-diversity.html`). The full script is in `docs/presenter_notes.md`.
 
-| Slides | Topic | Presenter |
-|---|---|---|
-| 1–2 | Title, the idea | **Kerem Can Baş** (opens the talk) |
-| 3–7 | Setup: data, model, diversity, averaging, research questions | **Abdulvahap Akdağ** |
-| 8–14 | Results: accuracy and diversity | **Akif Şenyiğit** |
-| 15–19 | Results: cost, verdict, limitations, conclusion | **Kerem Can Baş** |
-| 20 | Questions | **Everyone.** Each answers questions about their own part; Part A6 has the likely ones |
-
-**Timing:** at about 45 seconds per slide, the talk takes roughly 15 minutes. Adjust if the course sets a time limit.
+| Slides | Section | Content | Presenter | Time |
+|---|---|---|---|---|
+| 1–6 | 01 Introduction | Title, the question, data, model and libraries, who did what | **Kerem Can Baş** | about 2.5 min |
+| 7–10 | 02 Methodology | Flowchart of the pipeline, the two diversity strategies and the training recipe, averaging | **Abdulvahap Akdağ** | about 3 min |
+| 11–17 | 03 Results | Metrics, accuracy chart, diversity table, corrected vs. broken, cost table, conclusion | **Akif Şenyiğit** | about 4 min |
+| 18 | Questions | Each member answers questions about their own part; Part A6 has the likely ones | **Everyone** | after the talk |
 
 **Handovers:**
-- Abdulvahap closes slide 7 by naming the three questions.
-- Akif closes slide 14 with "so averaging helps, but what does it cost?"
-- Kerem picks up from there.
+- Kerem closes slide 6 with "Abdulvahap will now explain our method."
+- Abdulvahap closes slide 10 with "Akif will now show the results."
 
-**Rehearse once together** with the deck in full screen: open it in a browser and press F11. Use the arrow keys or Space to move between slides.
+**Rehearse together with a timer** and stay at or just under 10 minutes. Open the deck in a browser and press F11 for full screen; use the arrow keys or Space to move between slides.
+
+**The code** is in the notebook `ensemble_diversity.ipynb`, which walks through every step with explanations and shows all results; the course requires the code in notebook form.
