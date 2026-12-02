@@ -7,9 +7,9 @@
 
 ## 1. Introduction
 
-Deep neural networks trained on the same task can reach similar accuracy and still make different mistakes. Ensemble learning uses this: several models are trained and their predictions combined. The hope is that one model's errors get outvoted by models that got those examples right. The approach only helps if the models are actually *diverse*. If all of them make the same mistakes, combining them adds computation without adding accuracy. And because an ensemble of *k* models runs about *k* times as much computation at test time, any accuracy gain comes with a real cost.
+Deep neural networks trained on the same task can reach similar accuracy and still make different mistakes. Ensemble learning uses this: several models are trained and their predictions combined [1]. The hope is that one model's errors get outvoted by models that got those examples right. The approach only helps if the models are actually *diverse* [2]. If all of them make the same mistakes, combining them adds computation without adding accuracy. And because an ensemble of *k* models runs about *k* times as much computation at test time, any accuracy gain comes with a real cost.
 
-This project asks whether model diversity makes ensembles better, and whether the improvement is worth its cost. We study it on Fashion-MNIST, a 10-class dataset of 28×28 grayscale clothing images. Several of its classes, such as shirts, T-shirts and pullovers, are visually similar, which leaves room for models to disagree. We train three instances of the same lightweight CNN and introduce diversity in two ways: **(A)** different random seeds on the full training set, and **(B)** different bootstrap samples of the training set. Each ensemble combines its members by averaging their softmax probabilities.
+This project asks whether model diversity makes ensembles better, and whether the improvement is worth its cost. We study it on Fashion-MNIST [3], a 10-class dataset of 28×28 grayscale clothing images. Several of its classes, such as shirts, T-shirts and pullovers, are visually similar, which leaves room for models to disagree. We train three instances of the same lightweight CNN and introduce diversity in two ways: **(A)** different random seeds on the full training set, as in deep ensembles [4], and **(B)** different bootstrap samples of the training set [5], as in bagging [6]. Each ensemble combines its members by averaging their softmax probabilities.
 
 We answer three research questions:
 
@@ -36,9 +36,9 @@ All six models share a single lightweight convolutional neural network defined i
 At evaluation time, a softmax layer over the 10 output logits produces class probabilities.
 
 ### 2.3 Training recipe
-Every model is trained with the exact same fixed recipe in **PyTorch 2.14.1 (CUDA 13.0)** on **Google Colab (NVIDIA Tesla T4)**:
+Every model is trained with the exact same fixed recipe in **PyTorch 2.14.1 (CUDA 13.0)** [7] on **Google Colab (NVIDIA Tesla T4)**:
 - **Loss function:** Cross-entropy loss
-- **Optimizer:** Adam with learning rate `1e-3`
+- **Optimizer:** Adam [8] with learning rate `1e-3`
 - **Batch size:** `128`
 - **Epochs:** `10`
 
@@ -47,7 +47,7 @@ No hyperparameter search, learning-rate scheduling, or validation-based model se
 ### 2.4 Diversity strategies
 Keeping the architecture and training recipe identical, we compare two three-model ensembles that isolate two distinct sources of diversity:
 - **Ensemble A — Seed diversity (`A1`, `A2`, `A3`):** Each model is trained on the full 60,000-image training set using a different random seed (`0`, `1`, and `2`). The seed controls all training randomness: initial network weights and mini-batch shuffle order.
-- **Ensemble B — Bootstrap diversity (`B1`, `B2`, `B3`):** All three models share the same initialization and shuffle seed (`0`) so that only the training data varies. Each model is trained on a separate 60,000-image bootstrap sample drawn with replacement from the official training set using bootstrap seeds `100`, `101`, and `102` (each sample contains ~63.2% unique training images). The sampled index arrays (`bootstrap_idx_B1.npy`–`bootstrap_idx_B3.npy`) are saved for exact reproducibility.
+- **Ensemble B — Bootstrap diversity (`B1`, `B2`, `B3`):** All three models share the same initialization and shuffle seed (`0`) so that only the training data varies. Each model is trained on a separate 60,000-image bootstrap sample drawn with replacement [5] from the official training set using bootstrap seeds `100`, `101`, and `102` (each sample contains ~63.2% unique training images). The sampled index arrays (`bootstrap_idx_B1.npy`–`bootstrap_idx_B3.npy`) are saved for exact reproducibility.
 
 ### 2.5 Ensemble combination
 For each test image $x_i$ ($i = 1, \dots, 10{,}000$), each ensemble member $m \in \{1, 2, 3\}$ outputs a 10-class softmax probability vector $p^{(m)}(x_i)$. Both Ensemble A and Ensemble B combine their members by unweighted probability averaging and select the highest-probability class:
@@ -99,7 +99,7 @@ For **Ensemble B (bootstrap diversity)**, combining the three models likewise pr
 
 ![Corrected vs. broken test examples](../results/rq2_corrected_vs_broken.png)
 
-**Disagreement and diversity.** Both ensembles exhibit meaningful prediction diversity despite sharing the exact same CNN architecture and training recipe, with **Ensemble B (bootstrap)** being slightly more diverse than **Ensemble A (seeds)**. Mean pairwise disagreement is **7.36%** in Ensemble B (7.83% for B1–B2, 7.47% for B1–B3, and 6.78% for B2–B3) compared with **6.94%** in Ensemble A (6.74% for A1–A2, 6.86% for A1–A3, and 7.22% for A2–A3). The agreement breakdown reflects the same pattern: all three models agree on 89.27% of test images in Ensemble B versus 89.91% in Ensemble A, while 2-versus-1 splits occur on 10.11% versus 9.45% of images. Complete three-way disagreement is rare in both ensembles (0.62% and 0.64%).
+**Disagreement and diversity.** Both ensembles exhibit meaningful prediction diversity despite sharing the exact same CNN architecture and training recipe, with **Ensemble B (bootstrap)** being slightly more diverse than **Ensemble A (seeds)**. Mean pairwise disagreement (the disagreement measure of [2]) is **7.36%** in Ensemble B (7.83% for B1–B2, 7.47% for B1–B3, and 6.78% for B2–B3) compared with **6.94%** in Ensemble A (6.74% for A1–A2, 6.86% for A1–A3, and 7.22% for A2–A3). The agreement breakdown reflects the same pattern: all three models agree on 89.27% of test images in Ensemble B versus 89.91% in Ensemble A, while 2-versus-1 splits occur on 10.11% versus 9.45% of images. Complete three-way disagreement is rare in both ensembles (0.62% and 0.64%).
 
 **Error overlap.** Shared errors set a practical ceiling on ensemble performance. In Ensemble A, **4.05%** of test images (405 examples) are misclassified by all three members, whereas at least one member is correct on **95.95%** (9,595 examples). In Ensemble B, shared errors increase to **4.54%** (454 examples), lowering the share with at least one correct member to **95.46%** (9,546 examples). Nearly all all-wrong cases remain unrecovered after averaging (0 of 405 rescued in Ensemble A; 2 of 454 rescued in Ensemble B when the true class was a strong runner-up across members).
 
@@ -169,3 +169,23 @@ The best member's error rate is 8.03% for A1 and 8.48% for B3, so the gains in t
 **RQ2: Diversity.** The members disagree on about 7% of test images, and averaging corrects far more images than it breaks (net +3.55 pp for A, +3.09 pp for B). Diversity drives the improvement, but more of it does not automatically help: the bootstrap ensemble was more diverse yet gained less, because its weaker members caused more broken predictions. About 4% of images are wrong for all three members and cannot be fixed by averaging.
 
 **RQ3: Cost.** Sequential ensemble inference is 2.98× (A) and 2.96× (B) as slow as a single model. The seed-diversity ensemble's +1.13 pp justifies this cost when accuracy matters and some extra latency is acceptable; the bootstrap ensemble's +0.59 pp does not, since a single full-data model comes within 0.14 pp of it at one third of the cost.
+
+---
+
+## References
+
+[1] T. G. Dietterich, "Ensemble methods in machine learning," in *Multiple Classifier Systems (MCS 2000)*, Lecture Notes in Computer Science, vol. 1857. Berlin, Heidelberg: Springer, 2000, pp. 1–15. [doi:10.1007/3-540-45014-9_1](https://doi.org/10.1007/3-540-45014-9_1)
+
+[2] L. I. Kuncheva and C. J. Whitaker, "Measures of diversity in classifier ensembles and their relationship with the ensemble accuracy," *Machine Learning*, vol. 51, no. 2, pp. 181–207, 2003. [doi:10.1023/A:1022859003006](https://doi.org/10.1023/A:1022859003006)
+
+[3] H. Xiao, K. Rasul, and R. Vollgraf, "Fashion-MNIST: A novel image dataset for benchmarking machine learning algorithms," arXiv preprint arXiv:1708.07747, 2017. [arxiv.org/abs/1708.07747](https://arxiv.org/abs/1708.07747). Dataset: [github.com/zalandoresearch/fashion-mnist](https://github.com/zalandoresearch/fashion-mnist)
+
+[4] B. Lakshminarayanan, A. Pritzel, and C. Blundell, "Simple and scalable predictive uncertainty estimation using deep ensembles," in *Advances in Neural Information Processing Systems 30 (NIPS 2017)*, 2017. [arxiv.org/abs/1612.01474](https://arxiv.org/abs/1612.01474)
+
+[5] B. Efron, "Bootstrap methods: Another look at the jackknife," *The Annals of Statistics*, vol. 7, no. 1, pp. 1–26, 1979. [doi:10.1214/aos/1176344552](https://doi.org/10.1214/aos/1176344552)
+
+[6] L. Breiman, "Bagging predictors," *Machine Learning*, vol. 24, no. 2, pp. 123–140, 1996. [doi:10.1007/BF00058655](https://doi.org/10.1007/BF00058655)
+
+[7] A. Paszke et al., "PyTorch: An imperative style, high-performance deep learning library," in *Advances in Neural Information Processing Systems 32 (NeurIPS 2019)*, 2019. [arxiv.org/abs/1912.01703](https://arxiv.org/abs/1912.01703)
+
+[8] D. P. Kingma and J. Ba, "Adam: A method for stochastic optimization," in *3rd International Conference on Learning Representations (ICLR 2015)*, San Diego, 2015. [arxiv.org/abs/1412.6980](https://arxiv.org/abs/1412.6980)
