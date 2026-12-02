@@ -4,7 +4,7 @@
 > To change the scope, all three members must agree, and the change goes in the Change Log (Section 10) before any work starts.
 
 **Course:** Introduction to Deep Learning
-**Team:** Member 1 · Member 2 · Member 3
+**Team:** Member 1: Abdulvahap Akdağ · Member 2: Akif Şenyiğit · Member 3: Kerem Can Baş
 **Spec version:** 1.0 (draft, to be frozen at kickoff)
 
 ---

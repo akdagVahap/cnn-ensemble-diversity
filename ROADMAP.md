@@ -110,7 +110,7 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done
 **Report and presentation (Week 4)**
 - [x] T3.8 Write Results RQ3, Introduction, Discussion and Conclusion
 - [x] T3.9 Merge all sections; make sure the wording and figure style are consistent
-- [ ] T3.10 Build the presentation slides
+- [x] T3.10 Build the presentation slides
 
 ---
 

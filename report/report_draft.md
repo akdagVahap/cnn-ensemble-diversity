@@ -1,6 +1,6 @@
 # Does Model Diversity Make Ensembles Better? An Empirical Study on Fashion-MNIST
 
-**Team:** Member 1 · Member 2 · Member 3
+**Team:** Abdulvahap Akdağ · Akif Şenyiğit · Kerem Can Baş
 **Course:** Introduction to Deep Learning
 
 ---
