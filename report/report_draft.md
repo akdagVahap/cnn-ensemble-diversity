@@ -3,12 +3,9 @@
 **Team:** Member 1 · Member 2 · Member 3
 **Course:** Introduction to Deep Learning
 
-> Report skeleton (ROADMAP T3.4). Each section names its owner. Replace `[TODO]` and `[x.x]` placeholders.
-> Section order follows SPEC 8. Draft in this file; the final layout (Word/LaTeX/course template) is chosen by the group.
-
 ---
 
-## 1. Introduction  *(owner: Member 3, draft)*
+## 1. Introduction
 
 Deep neural networks trained on the same task can reach similar accuracy and still make different mistakes. Ensemble learning uses this: several models are trained and their predictions combined. The hope is that one model's errors get outvoted by models that got those examples right. The approach only helps if the models are actually *diverse*. If all of them make the same mistakes, combining them adds computation without adding accuracy. And because an ensemble of *k* models runs about *k* times as much computation at test time, any accuracy gain comes with a real cost.
 
@@ -24,13 +21,13 @@ The rest of the report describes the dataset and method (Section 2), presents re
 
 ---
 
-## 2. Dataset and Method  *(owner: Member 1)*
+## 2. Dataset and Method
 
 ### 2.1 Dataset
 We evaluate on **Fashion-MNIST**, which consists of 70,000 grayscale images of size 28×28 pixels across 10 clothing classes (T-shirt/top, trouser, pullover, dress, coat, sandal, shirt, sneaker, bag, and ankle boot). We use the official split of **60,000 training images** and **10,000 test images**, with no additional datasets and no data augmentation. All images are converted to tensors in $[0, 1]$ and normalized with the same dataset-level mean (`0.2860`) and standard deviation (`0.3530`) for every model. The test set is held out strictly for final evaluation and is loaded without shuffling (`shuffle=False`) so that all saved predictions preserve the original 10,000-image order.
 
 ### 2.2 CNN architecture
-All six models share a single lightweight convolutional neural network defined in `model.py` (`CNN`, 421,642 trainable parameters; Decision D4):
+All six models share a single lightweight convolutional neural network defined in `model.py` (`CNN`, 421,642 trainable parameters):
 
 1. `Conv2d(1 → 32, kernel 3×3, padding 1)` → `ReLU` → `MaxPool2d(2)` (output: `32 × 14 × 14`)
 2. `Conv2d(32 → 64, kernel 3×3, padding 1)` → `ReLU` → `MaxPool2d(2)` (output: `64 × 7 × 7`)
@@ -39,7 +36,7 @@ All six models share a single lightweight convolutional neural network defined i
 At evaluation time, a softmax layer over the 10 output logits produces class probabilities.
 
 ### 2.3 Training recipe
-Every model is trained with the exact same fixed recipe in **PyTorch 2.14.1 (CUDA 13.0)** on **Google Colab (NVIDIA Tesla T4)** (Decisions D1, D5, D6):
+Every model is trained with the exact same fixed recipe in **PyTorch 2.14.1 (CUDA 13.0)** on **Google Colab (NVIDIA Tesla T4)**:
 - **Loss function:** Cross-entropy loss
 - **Optimizer:** Adam with learning rate `1e-3`
 - **Batch size:** `128`
@@ -49,19 +46,19 @@ No hyperparameter search, learning-rate scheduling, or validation-based model se
 
 ### 2.4 Diversity strategies
 Keeping the architecture and training recipe identical, we compare two three-model ensembles that isolate two distinct sources of diversity:
-- **Ensemble A — Seed diversity (`A1`, `A2`, `A3`):** Each model is trained on the full 60,000-image training set using a different random seed (`0`, `1`, and `2`; Decision D2). The seed controls all training randomness: initial network weights and mini-batch shuffle order.
-- **Ensemble B — Bootstrap diversity (`B1`, `B2`, `B3`):** All three models share the same initialization and shuffle seed (`0`) so that only the training data varies (Decision D3). Each model is trained on a separate 60,000-image bootstrap sample drawn with replacement from the official training set using bootstrap seeds `100`, `101`, and `102` (each sample contains ~63.2% unique training images). The sampled index arrays (`bootstrap_idx_B1.npy`–`bootstrap_idx_B3.npy`) are saved for exact reproducibility.
+- **Ensemble A — Seed diversity (`A1`, `A2`, `A3`):** Each model is trained on the full 60,000-image training set using a different random seed (`0`, `1`, and `2`). The seed controls all training randomness: initial network weights and mini-batch shuffle order.
+- **Ensemble B — Bootstrap diversity (`B1`, `B2`, `B3`):** All three models share the same initialization and shuffle seed (`0`) so that only the training data varies. Each model is trained on a separate 60,000-image bootstrap sample drawn with replacement from the official training set using bootstrap seeds `100`, `101`, and `102` (each sample contains ~63.2% unique training images). The sampled index arrays (`bootstrap_idx_B1.npy`–`bootstrap_idx_B3.npy`) are saved for exact reproducibility.
 
 ### 2.5 Ensemble combination
 For each test image $x_i$ ($i = 1, \dots, 10{,}000$), each ensemble member $m \in \{1, 2, 3\}$ outputs a 10-class softmax probability vector $p^{(m)}(x_i)$. Both Ensemble A and Ensemble B combine their members by unweighted probability averaging and select the highest-probability class:
 
 $$\bar{p}(x_i) = \frac{1}{3} \sum_{m=1}^{3} p^{(m)}(x_i), \qquad \hat{y}_i = \arg\max_{c \in \{0,\dots,9\}} \bar{p}_c(x_i).$$
 
-To decouple training from downstream analysis (SPEC Section 8.1), each model's trained `state_dict` checkpoint (`A1.pt`–`B3.pt`), its `10,000 × 10` `float32` test-set softmax matrix (`probs_A1.npy`–`probs_B3.npy`), and the ground-truth labels (`test_labels.npy`) are saved directly to the shared Google Drive folder for Member 2 (RQ1/RQ2) and Member 3 (RQ3).
+To decouple training from the analysis, each model's trained `state_dict` checkpoint (`A1.pt`–`B3.pt`), its `10,000 × 10` `float32` test-set softmax matrix (`probs_A1.npy`–`probs_B3.npy`), and the ground-truth labels (`test_labels.npy`) are saved once and reused, so the accuracy, diversity and latency analyses all work from exactly the same models and predictions.
 
 ---
 
-## 3. Results: Accuracy (RQ1)  *(owner: Member 2)*
+## 3. Results: Accuracy (RQ1)
 
 > *Computed from saved test-set softmax outputs (`results/rq1_rq2_metrics.json`, generated with `analysis/analyze_ensembles.py`). Member standard deviations use the sample standard deviation ($n - 1$).*
 
@@ -83,7 +80,7 @@ For **Ensemble B (bootstrap diversity)**, combining the three models likewise pr
 
 ---
 
-## 4. Results: Disagreement and Error Diversity (RQ2)  *(owner: Member 2)*
+## 4. Results: Disagreement and Error Diversity (RQ2)
 
 **Table 2. Diversity metrics (% of test set)**
 
@@ -108,7 +105,7 @@ For **Ensemble B (bootstrap diversity)**, combining the three models likewise pr
 
 **Do corrected and broken cases explain the accuracy gains?** Yes—and they explain why Ensemble B's higher disagreement does not translate into a larger accuracy gain than Ensemble A (see the two figures above). Both ensembles correct nearly the same share of test images: **6.40% (640)** for Ensemble A and **6.46% (646)** for Ensemble B. The decisive difference lies in **broken cases**—examples where at least one member was right but the averaged prediction is wrong—which rise from **2.85% (285)** in Ensemble A to **3.37% (337)** in Ensemble B (+52 images). Consequently, Ensemble A delivers a stronger net correction effect of **+3.55 pp (+355 images, 2.25:1 corrected-to-broken ratio)** compared with **+3.09 pp (+309 images, 1.92:1 ratio)** for Ensemble B. This mirrors the accuracy gains in Table 1: because bootstrap members are individually less accurate (90.96% vs. 91.76%), extra disagreement in Ensemble B more frequently results in two erring members overriding a single correct member rather than correcting an isolated mistake. Thus, diversity explains the ensemble improvement, but higher disagreement only increases the net gain when individual member accuracy is preserved.
 
-**Per-class impact (optional confusion matrices).** To see which Fashion-MNIST classes benefit most from probability averaging, the figure below compares the confusion matrix of the strongest single model (A1, 91.97%) with Ensemble A (93.10%).
+**Per-class impact.** To see which Fashion-MNIST classes benefit most from probability averaging, the figure below compares the confusion matrix of the strongest single model (A1, 91.97%) with Ensemble A (93.10%).
 
 ![Confusion matrices for A1 vs. Ensemble A](../results/rq2_confusion_matrices.png)
 
@@ -116,9 +113,9 @@ The largest improvements occur on visually confusable upper-body and full-body g
 
 ---
 
-## 5. Results: Inference Cost (RQ3)  *(owner: Member 3)*
+## 5. Results: Inference Cost (RQ3)
 
-Timing follows the protocol in `docs/timing_protocol.md`: NVIDIA RTX 4060 (laptop), PyTorch 2.11 (CUDA 12.8), batch size 256, 5 warm-up runs, 20 timed repetitions, test set preloaded on the device.
+All latencies are measured on one local machine with an NVIDIA GeForce RTX 4060 GPU (PyTorch 2.11, CUDA 12.8), in a single session. Each measurement covers the full 10,000-image test set at batch size 256, preloaded on the GPU, with 5 untimed warm-up runs followed by 20 timed repetitions; the GPU is synchronized before and after each timed run. The single-model and ensemble pipelines share the same code, so they differ only in the number of models (protocol: `docs/timing_protocol.md`).
 
 > *Final run on the trained checkpoints, 2026-11-30 (`results/latency_trained_cuda_bs256.json`). Generated with `benchmark/make_rq3_tables.py`.*
 
@@ -136,25 +133,39 @@ Timing follows the protocol in `docs/timing_protocol.md`: NVIDIA RTX 4060 (lapto
 
 | | Ensemble A | Ensemble B |
 |---|---|---|
-| Accuracy gain over best member (pp), from Table 1 | [x.x] | [x.x] |
+| Accuracy gain over best member (pp), from Table 1 | +1.13 | +0.59 |
+| Share of the best member's test errors removed | 14.1% | 7.0% |
 | Latency multiplier, from Table 3 | 2.98× | 2.96× |
 | Extra latency per image (ms) | 0.0089 | 0.0089 |
 
-[TODO: verdict, written after the results are in]
+The best member's error rate is 8.03% for A1 and 8.48% for B3, so the gains in the first row remove 1.13 / 8.03 = 14.1% and 0.59 / 8.48 = 7.0% of those errors.
+
+**Verdict.** Running the ensemble sequentially costs almost exactly what one would expect: three forward passes instead of one, giving a latency multiplier of 2.98× for Ensemble A and 2.96× for Ensemble B. Averaging the three probability vectors adds no measurable overhead. The two ensembles cost the same, because they use the same architecture, so the value of each depends only on its accuracy gain:
+
+- **Ensemble A (seeds) is worth its cost when accuracy matters more than throughput.** It gains +1.13 pp over its best member, removing about one in seven of that model's errors. In absolute terms the extra cost is small on our hardware: about 0.009 ms per image, or 89 ms for the whole 10,000-image test set.
+- **Ensemble B (bootstrap) is hard to justify.** It pays the same 3× cost for about half the gain (+0.59 pp over its best member). It is also only 0.14 pp more accurate than A1, a single model trained on the full data at one third of the inference cost.
+- **The cost scales with the number of models.** In settings where every millisecond or every unit of compute counts, such as high-throughput serving or limited devices, a 3× increase in inference cost is a real price, and a single full-data model is the better choice.
 
 ---
 
-## 6. Discussion  *(owner: Member 3; written after Sections 3–5 are filled)*
+## 6. Discussion
 
-Questions this section must answer, using only results from Sections 3–5:
-- Did diversity explain the gains? Did the ensemble with higher disagreement and more corrected cases gain more?
-- Seed vs. bootstrap: which gave more diversity, and at what cost to individual member accuracy?
-- How large is the share of errors no ensemble can fix (all 3 wrong), and what does it say about the limit of this approach?
-- Is a gain of [x.x] pp worth [x.xx×] latency? When would it be (accuracy-critical, offline use) and when not (latency-critical use)?
-- Limitations: one architecture, one dataset, 3 models, sequential inference only, one machine.
+**Does diversity explain the gains?** Partly. Diversity is necessary: the ensembles can only improve on images where the members disagree, and both ensembles correct about the same share of images (6.40% for A, 6.46% for B). But more diversity did not mean a larger gain. Ensemble B disagrees more often (7.36% mean pairwise disagreement vs. 6.94% for A) and still gains less (+0.59 pp vs. +1.13 pp over the best member). The difference comes from the broken cases, where at least one member was right but the averaged prediction is wrong: 3.37% for B against 2.85% for A. A useful ensemble needs members whose errors differ *and* who are each accurate enough that a correct member is rarely outvoted.
+
+**Seed vs. bootstrap diversity.** Bootstrap sampling produced more diversity, but it paid for it with weaker members. Each bootstrap sample contains only about 63% unique training images, and the bootstrap models reach a higher training accuracy (98.1–98.2% vs. 96.2–96.4%) but a lower test accuracy (90.96% vs. 91.76% on average). This points to more overfitting on the repeated images. Seed diversity keeps every member on the full training set, so it gives up a little diversity but keeps member accuracy high, and this trade-off produced the better ensemble.
+
+**The limit of averaging.** About 4% of the test set is misclassified by all three members (4.05% for A, 4.54% for B), and averaging almost never rescues these images (0 of 405 for A, 2 of 454 for B). These shared errors are concentrated in visually similar upper-body garments: *Shirt*, *T-shirt/top*, *Pullover* and *Coat* account for about 80% of them, and *Shirt* alone for 153 of the 405 images in Ensemble A (166 of 454 in B). They set a ceiling on what any averaging ensemble of these models can reach: Ensemble A could at most reach about 95.95% (the share of images that at least one member gets right) and reaches 93.10%.
+
+**Is the gain worth the cost?** The ensemble triples inference cost in exchange for +1.13 pp (A) or +0.59 pp (B). For offline or accuracy-critical use, where a 3× slower classifier is still fast enough, Ensemble A's gain is worthwhile; with our small CNN the whole test set still takes only 135 ms. For latency-critical or high-volume use, the same 3× factor matters more than a one-point accuracy gain, and Ensemble B in particular offers too little in return.
+
+**Limitations.** The conclusions rest on one CNN architecture, one dataset, ensembles of exactly three models, a single training run per model, sequential inference only, and latency measured on one machine. The differences between A and B (for example 0.52 percentage points in broken cases) come from single runs and are not tested for statistical significance. Other architectures, datasets, ensemble sizes, or parallel inference could change both the gains and the costs.
 
 ---
 
-## 7. Conclusion  *(owner: Member 3; written last)*
+## 7. Conclusion
 
-[TODO: one short paragraph per RQ, with the key number from each]
+**RQ1: Accuracy.** Both probability-averaged ensembles beat every one of their members on the Fashion-MNIST test set. Ensemble A (seed diversity) reaches 93.10%, +1.13 pp over its best member; Ensemble B (bootstrap diversity) reaches 92.11%, +0.59 pp over its best member.
+
+**RQ2: Diversity.** The members disagree on about 7% of test images, and averaging corrects far more images than it breaks (net +3.55 pp for A, +3.09 pp for B). Diversity drives the improvement, but more of it does not automatically help: the bootstrap ensemble was more diverse yet gained less, because its weaker members caused more broken predictions. About 4% of images are wrong for all three members and cannot be fixed by averaging.
+
+**RQ3: Cost.** Sequential ensemble inference is 2.98× (A) and 2.96× (B) as slow as a single model. The seed-diversity ensemble's +1.13 pp justifies this cost when accuracy matters and some extra latency is acceptable; the bootstrap ensemble's +0.59 pp does not, since a single full-data model comes within 0.14 pp of it at one third of the cost.

@@ -13,8 +13,8 @@
 | M1 Pipeline and model ready | Member 1 | Week 1 | ✅ Done |
 | M2 All 6 models trained, outputs saved | Member 1 | Week 2 | ✅ Done |
 | M3 Accuracy and diversity results (RQ1, RQ2) | Member 2 | Week 3 | ✅ Done |
-| M4 Latency and cost-benefit results (RQ3) | Member 3 | Week 3 | 🟨 In progress (final timing done; verdict waits for Member 2) |
-| M5 Report and presentation done | All (lead: Member 3) | Week 4 | ⬜ Not started |
+| M4 Latency and cost-benefit results (RQ3) | Member 3 | Week 3 | ✅ Done |
+| M5 Report and presentation done | All (lead: Member 3) | Week 4 | ✅ Done |
 
 Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done
 
@@ -105,11 +105,11 @@ Status values: ⬜ Not started · 🟨 In progress · 🟥 Blocked · ✅ Done
 **M4 Results (Week 3, using the final checkpoints)**
 - [x] T3.5 Run both benchmarks for Ensemble A and Ensemble B
 - [x] T3.6 RQ3 table: latency (total and per image), mean ± std, latency multiplier
-- [ ] T3.7 Cost-to-benefit table: accuracy gain (from Member 2) vs. latency multiplier, plus a written verdict
+- [x] T3.7 Cost-to-benefit table: accuracy gain (from Member 2) vs. latency multiplier, plus a written verdict
 
 **Report and presentation (Week 4)**
-- [ ] T3.8 Write Results RQ3, Introduction, Discussion and Conclusion
-- [ ] T3.9 Merge all sections; make sure the wording and figure style are consistent
+- [x] T3.8 Write Results RQ3, Introduction, Discussion and Conclusion
+- [x] T3.9 Merge all sections; make sure the wording and figure style are consistent
 - [ ] T3.10 Build the presentation slides
 
 ---

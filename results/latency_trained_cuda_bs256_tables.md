@@ -14,6 +14,6 @@ Setup: NVIDIA GeForce RTX 4060, PyTorch 2.11.0+cu128, batch size 256, 5 warm-up,
 
 | | Ensemble A | Ensemble B |
 |---|---|---|
-| Accuracy gain over best member (pp) | [from Member 2] | [from Member 2] |
+| Accuracy gain over best member (pp) | 1.13 | 0.59 |
 | Latency multiplier | 2.98× | 2.96× |
 | Extra latency per image (ms) | 0.0089 | 0.0089 |
